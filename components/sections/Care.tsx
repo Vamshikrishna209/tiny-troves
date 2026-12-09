@@ -97,13 +97,13 @@ export default function Care() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <p className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+            <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
               Safety &amp; care
             </p>
             <h2 className="text-title text-ink">
               While they explore,
               <br />
-              <span className="italic text-sage-deep">we take care.</span>
+              <span className=" text-sage-deep">we take care.</span>
             </h2>
             <p className="text-lede mt-5 max-w-[46ch] text-ink-soft">
               The part of the day you don&apos;t get to see. Here is exactly how it

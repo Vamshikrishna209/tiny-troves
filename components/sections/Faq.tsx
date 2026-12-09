@@ -12,13 +12,13 @@ export default function Faq() {
     <section id="faq" className="relative overflow-hidden bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <Reveal className="max-w-[38rem]">
-          <p className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
             Questions
           </p>
           <h2 className="text-title text-ink">
             Everything parents
             <br />
-            <span className="italic text-sage-deep">ask us first.</span>
+            <span className=" text-sage-deep">ask us first.</span>
           </h2>
         </Reveal>
 
@@ -36,7 +36,7 @@ export default function Faq() {
                       className="group flex w-full items-start gap-4 py-5 text-left"
                     >
                       <span
-                        className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full transition-all duration-400"
+                        className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-300"
                         style={{
                           background: isOpen ? "var(--color-coral)" : "var(--color-sand)",
                           color: isOpen ? "#fff" : "var(--color-ink-soft)",

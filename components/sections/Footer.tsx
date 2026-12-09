@@ -40,7 +40,7 @@ export default function Footer() {
         {/* ------------------------------------------------------ contact */}
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-[#E9E2D2]/55">
+            <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-[#E9E2D2]/65">
               Contact
             </p>
             <h2 className="font-display text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] leading-none">
@@ -59,7 +59,7 @@ export default function Footer() {
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div>
-                  <p className="text-[0.74rem] font-semibold uppercase tracking-wider text-[#E9E2D2]/50">Phone</p>
+                  <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-[#E9E2D2]/65">Phone</p>
                   {school.phones.map((p) => (
                     <a key={p} href={`tel:${p.replace(/\s/g, "")}`}
                       className="block font-display text-[1.05rem] transition-colors hover:text-yolk">
@@ -68,7 +68,7 @@ export default function Footer() {
                   ))}
                 </div>
                 <div>
-                  <p className="text-[0.74rem] font-semibold uppercase tracking-wider text-[#E9E2D2]/50">Email</p>
+                  <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-[#E9E2D2]/65">Email</p>
                   <a href={`mailto:${school.email}`}
                     className="block break-all font-display text-[1.05rem] transition-colors hover:text-yolk">
                     {school.email}
@@ -77,7 +77,7 @@ export default function Footer() {
               </div>
 
               <div className="mt-6">
-                <p className="text-[0.74rem] font-semibold uppercase tracking-wider text-[#E9E2D2]/50">Hours</p>
+                <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-[#E9E2D2]/65">Hours</p>
                 {school.hours.map((h) => (
                   <p key={h.days} className="text-[0.95rem] text-[#E9E2D2]/85">
                     <span className="text-[#E9E2D2]/60">{h.days}</span> · {h.time}
@@ -88,7 +88,7 @@ export default function Footer() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Button onClick={open} className="!shadow-[0_10px_28px_-12px_rgba(0,0,0,0.65)]">
-                Book a Visit <Arrow />
+                Book a visit <Arrow />
               </Button>
               <a
                 href={`https://wa.me/${school.whatsapp}?text=${encodeURIComponent("Hello Tiny Troves! I'd like to know more about admissions.")}`}
@@ -112,7 +112,7 @@ export default function Footer() {
           {/* -------------------------------------------------- sitemap */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:pt-14">
             <nav aria-label="Footer">
-              <p className="mb-3 text-[0.74rem] font-semibold uppercase tracking-wider text-[#E9E2D2]/50">Explore</p>
+              <p className="mb-3 text-[0.8125rem] font-medium tracking-[0.01em] text-[#E9E2D2]/65">Explore</p>
               <ul className="space-y-1.5">
                 {nav.map((n) => (
                   <li key={n.href}>
@@ -125,7 +125,7 @@ export default function Footer() {
             </nav>
 
             <div>
-              <p className="mb-3 text-[0.74rem] font-semibold uppercase tracking-wider text-[#E9E2D2]/50">Programs</p>
+              <p className="mb-3 text-[0.8125rem] font-medium tracking-[0.01em] text-[#E9E2D2]/65">Programs</p>
               <ul className="space-y-1.5">
                 {programs.map((p) => (
                   <li key={p.id}>
@@ -138,7 +138,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <p className="mb-3 text-[0.74rem] font-semibold uppercase tracking-wider text-[#E9E2D2]/50">Follow</p>
+              <p className="mb-3 text-[0.8125rem] font-medium tracking-[0.01em] text-[#E9E2D2]/65">Follow</p>
               <ul className="space-y-1.5">
                 {school.social.map((s) => (
                   <li key={s.href}>
@@ -162,7 +162,7 @@ export default function Footer() {
         {/* ------------------------------------------------------ colophon */}
         <div className="mt-16 flex flex-col items-start gap-4 border-t border-white/12 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <Logo dark />
-          <p className="text-[0.84rem] text-[#E9E2D2]/50">
+          <p className="text-[0.84rem] text-[#E9E2D2]/65">
             Copyright © 2026 Tiny Troves Preschool. All Rights Reserved.
           </p>
         </div>

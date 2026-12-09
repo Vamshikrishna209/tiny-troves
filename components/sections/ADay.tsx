@@ -79,13 +79,13 @@ export default function ADay() {
         {/* ------------------------------------------------------ copy */}
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-5 sm:px-8">
           {/* Section label doubles as the h2 so the outline never skips a level. */}
-          <h2 className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-soft">
+          <h2 className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-soft">
             A day at Tiny Troves
           </h2>
 
-          <div className="max-w-[34rem] rounded-[2rem] border border-white/60 bg-cream/82 p-6 backdrop-blur-md lift-lg sm:p-8">
+          <div className="max-w-[34rem] rounded-[2rem] border border-white/60 bg-cream/95 p-6 lift-lg sm:p-8">
             <div key={active} style={{ animation: "day-in 620ms var(--ease-soft) both" }}>
-              <p className="font-display text-[0.95rem] font-semibold uppercase tracking-[0.12em] text-coral-deep">
+              <p className="font-display text-[0.95rem] font-medium tracking-[0.01em] text-coral-deep">
                 {daySteps[active].kicker}
               </p>
               <p className="mt-1 font-display text-[2.05rem] leading-none text-ink">
@@ -103,10 +103,10 @@ export default function ADay() {
             {daySteps.map((s, k) => (
               <li key={s.time} className="group flex-1">
                 <span
-                  className="block h-1.5 w-full rounded-full transition-all duration-500"
+                  className="block h-1.5 w-full rounded-full transition-colors duration-500"
                   style={{ background: k <= active ? "var(--color-coral)" : "rgba(255,255,255,0.6)" }}
                 />
-                <span className="mt-2 block text-[0.75rem] font-semibold uppercase tracking-wide text-ink-soft opacity-80 sm:text-[0.8rem]">
+                <span className="mt-2 block text-[0.75rem] font-medium tracking-[0.01em] text-ink-soft opacity-80 sm:text-[0.8rem]">
                   {s.short}
                 </span>
               </li>

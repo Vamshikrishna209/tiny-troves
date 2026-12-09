@@ -36,13 +36,13 @@ export default function Facilities() {
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-[42rem] text-center">
-          <p className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
             Facilities
           </p>
           <h2 className="text-title text-ink">
             A small school,
             <br />
-            <span className="italic text-sky-deep">laid out simply.</span>
+            <span className=" text-sky-deep">laid out simply.</span>
           </h2>
           <p className="text-lede mx-auto mt-5 max-w-[46ch] text-ink-soft">
             Tap a space to see it. Everything is on one level, within sight of an
@@ -92,7 +92,7 @@ export default function Facilities() {
                     onClick={() => setActive(i)}
                     onPointerEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
-                    className="absolute grid place-items-center rounded-3xl transition-all duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+                    className="absolute grid place-items-center rounded-3xl transition-[width,height,transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{
                       left: `${f.pos.x}%`,
                       top: `${f.pos.y}%`,
@@ -110,7 +110,7 @@ export default function Facilities() {
                   >
                     <span className="flex flex-col items-center gap-1 px-1 text-center">
                       {Glyph[ICONS[i]]({ className: on ? "h-7 w-7" : "h-6 w-6" })}
-                      <span className="font-display text-[0.72rem] uppercase leading-tight tracking-wide">
+                      <span className="font-display text-[0.75rem] leading-tight">
                         {f.label.split(" ")[0]}
                       </span>
                     </span>
@@ -134,7 +134,7 @@ export default function Facilities() {
               </figure>
               <div key={cur.id} className="p-6" style={{ animation: "fac-in 520ms var(--ease-soft) both" }}>
                 <span
-                  className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.76rem] font-semibold uppercase tracking-wider text-white"
+                  className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.8125rem] font-medium tracking-[0.01em] text-white"
                   style={{ background: HUES[active] }}
                 >
                   {Glyph[ICONS[active]]({ className: "h-3.5 w-3.5" })}
@@ -149,7 +149,7 @@ export default function Facilities() {
                 <li key={f.id}>
                   <button
                     onClick={() => setActive(i)}
-                    className="rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-all duration-400"
+                    className="rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-colors duration-200"
                     style={{
                       borderColor: i === active ? HUES[i] : "var(--color-hairline)",
                       background: i === active ? HUES[i] : "transparent",

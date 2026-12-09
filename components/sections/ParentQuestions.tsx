@@ -16,13 +16,13 @@ export default function ParentQuestions() {
     <section className="relative overflow-hidden py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-[44rem] text-center">
-          <p className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
             Why parents choose Tiny Troves
           </p>
           <h2 className="text-title text-ink">
             The questions you&apos;re
             <br />
-            <span className="italic text-coral-deep">actually asking.</span>
+            <span className=" text-coral-deep">actually asking.</span>
           </h2>
           <p className="text-lede mx-auto mt-5 max-w-[48ch] text-ink-soft">
             Not a feature list. These are the five things every parent wonders on the
@@ -38,7 +38,7 @@ export default function ParentQuestions() {
             return (
               <Reveal key={p.q} as="li" delay={i * 80} className={wide}>
                 <article
-                  className="group h-full rounded-[1.6rem] border border-hairline/70 p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:lift-md sm:p-7"
+                  className="group h-full rounded-[1.6rem] border border-hairline/70 p-6 transition-shadow duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:lift-md sm:p-7"
                   style={{ background: t.bg }}
                 >
                   <span

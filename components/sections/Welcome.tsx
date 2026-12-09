@@ -35,13 +35,13 @@ export default function Welcome() {
         <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16">
           {/* ------------------------------------------------------ copy */}
           <div className="order-2 lg:order-1">
-            <p className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+            <p className="mb-4 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
               Welcome to Tiny Troves
             </p>
             <h2 className="text-title text-ink">
               A second home for
               <br />
-              <span className="italic text-coral-deep">little explorers.</span>
+              <span className=" text-coral-deep">little explorers.</span>
             </h2>
             <p className="text-lede mt-5 max-w-[48ch] text-ink-soft">
               More than a play school. A place where the day is built around what a
@@ -82,7 +82,7 @@ export default function Welcome() {
                   <button
                     type="button"
                     onClick={() => setPicked(i)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-all duration-500 hover:-translate-y-0.5"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-colors duration-200"
                     style={{
                       borderColor: i === active ? TONE[p.tone].ring : "var(--color-hairline)",
                       background: i === active ? TONE[p.tone].ring : "transparent",
@@ -171,7 +171,7 @@ export default function Welcome() {
                     onClick={() => setPicked(i)}
                     aria-label={p.label}
                     aria-pressed={on}
-                    className="absolute grid cursor-pointer place-items-center rounded-[1.4rem] transition-all duration-700 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+                    className="absolute grid cursor-pointer place-items-center rounded-[1.4rem] transition-[width,height,transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{
                       left: `${x}%`,
                       top: `${y}%`,

@@ -47,11 +47,11 @@ export default function Nav() {
     <>
       <header
         className={[
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
           scrolled
             ? onDark
-              ? "border-b border-white/10 bg-[#16224A]/72 py-2.5 backdrop-blur-xl"
-              : "border-b border-hairline/70 bg-cream/80 py-2.5 backdrop-blur-xl supports-[backdrop-filter]:bg-cream/70"
+              ? "border-b border-white/10 bg-[#16224A]/95 py-2.5"
+              : "border-b border-hairline/70 bg-cream/95 py-2.5"
             : "border-b border-transparent bg-transparent py-4",
         ].join(" ")}
       >
@@ -65,13 +65,13 @@ export default function Nav() {
               <a
                 key={n.href}
                 href={n.href}
-                className={`group relative rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors ${
+                className={`group relative whitespace-nowrap rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors ${
                   onDark ? "text-[#E9E2D2]/75 hover:text-white" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 <span className="relative">
                   {n.label}
-                  <span className="absolute -bottom-1 left-1/2 h-[3px] w-0 -translate-x-1/2 rounded-full bg-coral transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-1/2 h-[3px] w-0 -translate-x-1/2 rounded-full bg-coral transition-[width] duration-200 group-hover:w-full" />
                 </span>
               </a>
             ))}
@@ -80,7 +80,7 @@ export default function Nav() {
           <div className="flex items-center gap-2">
             <span className="hidden sm:block">
               <Button onClick={open} className="text-[0.9rem]">
-                Book a Visit <Arrow />
+                Book a visit <Arrow />
               </Button>
             </span>
             <button
@@ -149,10 +149,10 @@ export default function Nav() {
 
           <div className="mt-auto space-y-3">
             <Button onClick={() => { setMenu(false); open(); }} className="w-full">
-              Book a Visit <Arrow />
+              Book a visit <Arrow />
             </Button>
             <p className="text-center text-[0.85rem] text-ink-mute">
-              <a href={`tel:${school.phones[0].replace(/\s/g, "")}`} className="font-semibold text-ink-soft">{school.phones[0]}</a>
+              <a href={`tel:${school.phones[0].replace(/\s/g, "")}`} className="font-medium text-ink-soft">{school.phones[0]}</a>
             </p>
           </div>
         </div>

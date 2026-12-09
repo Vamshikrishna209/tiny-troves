@@ -23,14 +23,6 @@ export default function Invitation() {
         style={{ background: "linear-gradient(180deg, var(--color-cream) 0%, var(--color-coral-50) 100%)" }}
       />
 
-      {/* drifting paper shapes */}
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <span className="absolute left-[8%] top-[18%] h-24 w-24 blob-a bg-yolk/35 animate-bob" />
-        <span className="absolute right-[11%] top-[26%] h-16 w-16 blob-b bg-sky/35 animate-bob" style={{ animationDelay: "1.4s" }} />
-        <span className="absolute bottom-[16%] left-[16%] h-14 w-14 blob-c bg-lilac/40 animate-bob" style={{ animationDelay: "2.6s" }} />
-        <span className="absolute bottom-[22%] right-[18%] h-20 w-20 blob-a bg-sage/35 animate-bob" style={{ animationDelay: "0.7s" }} />
-      </div>
-
       <Reveal className="mx-auto max-w-[46rem] px-5 text-center sm:px-8">
         <span className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-3xl bg-white lift-md">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="var(--color-coral-deep)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -50,7 +42,7 @@ export default function Invitation() {
           <VisitButton />
         </div>
 
-        <p className="mt-5 text-[0.9rem] italic text-ink-mute">
+        <p className="mt-5 text-[0.9rem]  text-ink-mute">
           Open-door policy. No appointment strictly necessary — though it helps.
         </p>
       </Reveal>
@@ -62,7 +54,7 @@ function VisitButton() {
   const { open } = useVisitDialog();
   return (
     <Button onClick={open}>
-      Book a Visit <Arrow />
+      Book a visit <Arrow />
     </Button>
   );
 }

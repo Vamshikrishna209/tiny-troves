@@ -73,12 +73,12 @@ export default function Admissions() {
 
         <div className="mx-auto w-full max-w-7xl px-5 pt-16 sm:px-8">
           <Reveal className="max-w-[36rem]">
-            <p className="mb-2.5 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+            <p className="mb-2.5 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
               Admissions
             </p>
             <h2 className="font-display text-[clamp(1.9rem,1.1rem+2.6vw,3.2rem)] leading-[1.02] text-ink">
               Your child&apos;s first{" "}
-              <span className="italic text-coral-deep">big adventure.</span>
+              <span className=" text-coral-deep">big adventure.</span>
             </h2>
             <p className="mt-3.5 max-w-[42ch] text-[1rem] leading-relaxed text-ink-soft">
               Five unhurried steps. Start with a visit — everything else follows
@@ -111,7 +111,7 @@ export default function Admissions() {
                     style={{
                       opacity: on ? 1 : 0.28,
                       transform: `translateY(${on ? 0 : 10}px)`,
-                      transition: "opacity 600ms var(--ease-soft), transform 600ms var(--ease-swing)",
+                      transition: "opacity 600ms var(--ease-soft), transform 600ms var(--ease-soft)",
                     }}
                   >
                     <circle cx={x} cy={y} r="21" fill="#fff" />
@@ -167,8 +167,8 @@ export default function Admissions() {
           </ol>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button onClick={open} breathe={drawn > 0.85}>
-              Book a Visit <Arrow />
+            <Button onClick={open}>
+              Book a visit <Arrow />
             </Button>
             <Button href={`tel:${school.phones[0].replace(/\s/g, "")}`} variant="secondary">
               Talk to Us

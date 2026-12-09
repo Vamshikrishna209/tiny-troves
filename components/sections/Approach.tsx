@@ -46,7 +46,7 @@ export default function Approach() {
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-[46rem] text-center">
-          <p className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
             Our approach
           </p>
           <h2 className="text-title text-ink">How children learn here</h2>
@@ -84,7 +84,7 @@ export default function Approach() {
               )}
               {/* centre halo */}
               <circle cx="200" cy="200" r="76" fill={HUES[active]} opacity="0.14"
-                style={{ transition: "fill 800ms ease" }} className="animate-glow" />
+                style={{ transition: "fill 800ms ease" }} />
               <circle cx="200" cy="200" r="60" fill="#fff" />
             </svg>
 
@@ -110,7 +110,7 @@ export default function Approach() {
                   onPointerEnter={() => { setHeld(true); setActive(i); }}
                   onFocus={() => { setHeld(true); setActive(i); }}
                   onClick={() => { setHeld(true); setActive(i); }}
-                  className="absolute grid place-items-center rounded-full transition-all duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+                  className="absolute grid place-items-center rounded-full transition-[width,height,transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{
                     left: `${(x / 400) * 100}%`,
                     top: `${(y / 400) * 100}%`,
@@ -128,7 +128,7 @@ export default function Approach() {
                 >
                   <span className="flex flex-col items-center gap-0.5">
                     {Glyph[ICONS[i]]({ className: on ? "h-6 w-6" : "h-5 w-5" })}
-                    <span className="font-display text-[0.72rem] uppercase leading-tight tracking-wide">{a.label}</span>
+                    <span className="font-display text-[0.75rem] leading-tight">{a.label}</span>
                   </span>
                 </button>
               );
@@ -153,7 +153,7 @@ export default function Approach() {
                     className="group flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-white/70"
                   >
                     <span
-                      className="h-1.5 rounded-full transition-all duration-500"
+                      className="h-1.5 rounded-full transition-[width,background-color] duration-500"
                       style={{ width: i === active ? 28 : 12, background: i === active ? HUES[i] : "var(--color-hairline)" }}
                     />
                     <span

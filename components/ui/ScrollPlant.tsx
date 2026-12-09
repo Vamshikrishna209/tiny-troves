@@ -69,7 +69,7 @@ export default function ScrollPlant() {
                 opacity: on ? 1 : 0,
                 transform: on ? "scale(1)" : "scale(0.3)",
                 transformOrigin: `27px ${l.y}px`,
-                transition: "opacity 420ms var(--ease-soft), transform 520ms var(--ease-swing)",
+                transition: "opacity 420ms var(--ease-soft), transform 520ms var(--ease-soft)",
               }}
             />
           );
@@ -81,7 +81,7 @@ export default function ScrollPlant() {
             opacity: p > 0.9 ? 1 : 0,
             transform: p > 0.9 ? "scale(1)" : "scale(0.2)",
             transformOrigin: "27px 24px",
-            transition: "opacity 400ms var(--ease-soft), transform 620ms var(--ease-swing)",
+            transition: "opacity 400ms var(--ease-soft), transform 620ms var(--ease-soft)",
           }}
         >
           {[0, 72, 144, 216, 288].map((a) => (

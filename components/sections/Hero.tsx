@@ -32,9 +32,8 @@ export default function Hero() {
 
       <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-start px-5 pb-32 pt-24 sm:justify-center sm:px-8 sm:pt-28 lg:pb-40">
         <div className="max-w-[min(100%,44rem)]">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-white/70 px-4 py-1.5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink-soft backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-coral" />
-            Preschool · Ages {school.ages} · Anekal
+          <p className="mb-6 text-[0.875rem] font-medium tracking-[0.01em] text-ink-soft">
+            Preschool in Anekal · Ages {school.ages}
           </p>
 
           <h1 className="text-display text-ink">
@@ -52,7 +51,7 @@ export default function Hero() {
             ))}
             <span className="block overflow-hidden pb-[0.08em] pr-[0.08em]">
               <span
-                className="block italic text-coral-deep"
+                className="block  text-coral-deep"
                 style={{ animation: "hero-line 900ms var(--ease-soft) 220ms both" }}
               >
                 imaginations.
@@ -73,18 +72,18 @@ export default function Hero() {
             style={{ animation: "hero-line 900ms var(--ease-soft) 480ms both" }}
           >
             <Button onClick={open}>
-              Book a Visit <Arrow />
+              Book a visit <Arrow />
             </Button>
             <Button href="#welcome" variant="secondary">
-              Explore Tiny Troves
+              About the school
             </Button>
           </div>
 
           <p
-            className="mt-5 text-[0.9rem] italic text-ink-mute"
+            className="mt-5 text-[0.9rem]  text-ink-mute"
             style={{ animation: "hero-line 900ms var(--ease-soft) 580ms both" }}
           >
-            Come see where your child&apos;s next little adventure begins.
+            Come see where your child&apos;s next little adventure begins
           </p>
         </div>
       </div>
@@ -96,8 +95,8 @@ export default function Hero() {
         aria-label="Scroll to explore"
         style={{ animation: "hero-line 900ms var(--ease-soft) 700ms both" }}
       >
-        <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em]">Scroll</span>
-        <span className="grid h-9 w-9 place-items-center rounded-full border border-hairline bg-white/70 backdrop-blur-sm animate-bob">
+        <span className="text-[0.8125rem] font-medium tracking-[0.01em]">Scroll</span>
+        <span className="grid h-9 w-9 place-items-center rounded-full border border-hairline bg-white/80">
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
             <path d="M6.5 2v9M3 7.5l3.5 3.5L10 7.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

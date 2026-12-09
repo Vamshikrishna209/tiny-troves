@@ -51,12 +51,12 @@ export default function Gallery() {
         <div className="mx-auto w-full max-w-7xl px-5 pb-6 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+              <p className="mb-2 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
                 Gallery
               </p>
               <h2 className="font-display text-[clamp(1.9rem,1.2rem+2.4vw,3rem)] leading-none text-ink">
                 Ordinary mornings,
-                <span className="italic text-coral-deep"> mostly.</span>
+                <span className=" text-coral-deep"> mostly.</span>
               </h2>
             </div>
             <p
@@ -101,7 +101,7 @@ export default function Gallery() {
                 {/* caption, revealed on hover and always visible on touch */}
                 <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 p-5">
                   <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent opacity-90 transition-opacity duration-500 sm:opacity-0 sm:group-hover:opacity-100" />
-                  <span className="relative block translate-y-0 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/80 transition-transform duration-500 sm:translate-y-3 sm:group-hover:translate-y-0">
+                  <span className="relative block translate-y-0 text-[0.8125rem] font-medium tracking-[0.01em] text-white/80 transition-transform duration-500 sm:translate-y-3 sm:group-hover:translate-y-0">
                     {shot.category}
                   </span>
                   <span className="relative mt-1 block font-display text-[1.05rem] leading-snug text-white transition-transform duration-500 sm:translate-y-3 sm:group-hover:translate-y-0">

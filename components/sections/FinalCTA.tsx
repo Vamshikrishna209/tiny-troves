@@ -127,7 +127,7 @@ export default function FinalCTA() {
         {/* --------------------------------------------------------- copy */}
         <div className="relative mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-5 text-center sm:px-8">
           <p
-            className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.18em] transition-colors"
+            className="mb-4 text-[0.875rem] font-medium tracking-[0.01em] transition-colors"
             style={{ color: inkSoft }}
           >
             {SKY[Math.round(day * 3)].label}
@@ -136,7 +136,7 @@ export default function FinalCTA() {
           <h2 className="text-title" style={{ color: ink }}>
             Every big journey
             <br />
-            <span className="italic">begins with a little step.</span>
+            <span>begins with a little step.</span>
           </h2>
 
           <p className="text-lede mx-auto mt-6 max-w-[40ch]" style={{ color: inkSoft }}>
@@ -144,8 +144,8 @@ export default function FinalCTA() {
           </p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Button onClick={open} breathe={night > 0.5}>
-              Book a Visit <Arrow />
+            <Button onClick={open}>
+              Book a visit <Arrow />
             </Button>
             <Button href="#contact" variant="secondary">
               Find us

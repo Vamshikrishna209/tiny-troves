@@ -116,29 +116,29 @@ function Dialog({ onClose }: { onClose: () => void }) {
           <form onSubmit={send} className="mt-5 space-y-3.5">
             <div className="grid gap-3.5 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block text-[0.78rem] font-semibold uppercase tracking-wider text-ink-mute">Your name</span>
+                <span className="mb-1.5 block text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">Your name</span>
                 <input className={field} value={form.parent} onChange={(e) => setForm({ ...form, parent: e.target.value })} placeholder="Parent / guardian" />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-[0.78rem] font-semibold uppercase tracking-wider text-ink-mute">Child&apos;s age</span>
+                <span className="mb-1.5 block text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">Child&apos;s age</span>
                 <input className={field} value={form.child} onChange={(e) => setForm({ ...form, child: e.target.value })} placeholder="e.g. 3 years" />
               </label>
             </div>
 
             <label className="block">
-              <span className="mb-1.5 block text-[0.78rem] font-semibold uppercase tracking-wider text-ink-mute">Program</span>
+              <span className="mb-1.5 block text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">Program</span>
               <select className={field} value={form.program} onChange={(e) => setForm({ ...form, program: e.target.value })}>
                 {PROGRAMS.map((p) => <option key={p}>{p}</option>)}
               </select>
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-[0.78rem] font-semibold uppercase tracking-wider text-ink-mute">Preferred day &amp; time</span>
+              <span className="mb-1.5 block text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">Preferred day &amp; time</span>
               <input className={field} value={form.when} onChange={(e) => setForm({ ...form, when: e.target.value })} placeholder="e.g. Tuesday morning" />
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-[0.78rem] font-semibold uppercase tracking-wider text-ink-mute">Anything we should know?</span>
+              <span className="mb-1.5 block text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">Anything we should know?</span>
               <textarea rows={2} className={`${field} resize-none`} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Optional" />
             </label>
 
@@ -149,15 +149,15 @@ function Dialog({ onClose }: { onClose: () => void }) {
 
           <p className="mt-4 text-center text-[0.82rem] text-ink-mute">
             Prefer to talk?{" "}
-            <a href={`https://wa.me/${school.whatsapp}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-coral-deep underline-offset-2 hover:underline">
+            <a href={`https://wa.me/${school.whatsapp}`} target="_blank" rel="noopener noreferrer" className="font-medium text-coral-deep underline-offset-2 hover:underline">
               Chat on WhatsApp
             </a>{" "}
             ·{" "}
-            <a href={`tel:${school.phones[0].replace(/\s/g, "")}`} className="font-semibold text-coral-deep underline-offset-2 hover:underline">
+            <a href={`tel:${school.phones[0].replace(/\s/g, "")}`} className="font-medium text-coral-deep underline-offset-2 hover:underline">
               {school.phones[0]}
             </a>{" "}
             ·{" "}
-            <a href={`mailto:${school.email}`} className="font-semibold text-coral-deep underline-offset-2 hover:underline">
+            <a href={`mailto:${school.email}`} className="font-medium text-coral-deep underline-offset-2 hover:underline">
               Email us
             </a>
           </p>

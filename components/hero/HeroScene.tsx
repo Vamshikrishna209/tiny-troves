@@ -150,7 +150,7 @@ export default function HeroScene() {
 
               <Layer depth={-6}>
                 <g transform="translate(255 185)">
-                  <circle r="190" fill="url(#sunGlow)" className="animate-glow" />
+                  <circle r="190" fill="url(#sunGlow)" />
                   <circle r="54" fill="#FFDE8A" />
                   <circle r="54" fill="#FFF3CE" opacity="0.6" />
                 </g>

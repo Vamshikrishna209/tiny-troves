@@ -41,7 +41,7 @@ export const nav = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#welcome" },
   { label: "Programs", href: "#programs" },
-  { label: "Our Approach", href: "#approach" },
+  { label: "Our approach", href: "#approach" },
   { label: "Gallery", href: "#gallery" },
   { label: "Admissions", href: "#admissions" },
   { label: "Contact", href: "#contact" },

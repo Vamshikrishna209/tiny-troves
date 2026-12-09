@@ -31,7 +31,7 @@ export default function StickyCTA() {
         pointerEvents: show ? "auto" : "none",
       }}
     >
-      <div className="flex items-center gap-2 rounded-full border border-hairline bg-cream/92 p-1.5 pl-4 backdrop-blur-xl lift-lg">
+      <div className="flex items-center gap-2 rounded-full border border-hairline bg-cream p-1.5 pl-4 lift-lg">
         <span className="min-w-0 flex-1 truncate text-[0.82rem] font-medium text-ink-soft">
           Free trial session available
         </span>
@@ -49,7 +49,7 @@ export default function StickyCTA() {
           onClick={open}
           className="shrink-0 rounded-full bg-coral px-5 py-3 font-display text-[0.92rem] text-white lift-sm"
         >
-          Book a Visit
+          Book a visit
         </button>
       </div>
     </div>

@@ -17,7 +17,7 @@ function Station({ index, on }: { index: number; on: boolean }) {
   const style = {
     opacity: on ? 1 : 0.32,
     transform: on ? "scale(1)" : "scale(0.86)",
-    transition: "opacity 700ms var(--ease-soft), transform 700ms var(--ease-swing)",
+    transition: "opacity 700ms var(--ease-soft), transform 700ms var(--ease-soft)",
     transformOrigin: "bottom center",
   } as const;
 
@@ -79,13 +79,13 @@ export default function Programs() {
           {/* --------------------------------------------------- header */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+              <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
                 Programs
               </p>
               <h2 className="text-title text-ink">
                 Four years,
                 <br />
-                <span className="italic" style={{ color: tone.deep }}>one long adventure.</span>
+                <span style={{ color: tone.deep }}>one long adventure.</span>
               </h2>
             </div>
             <p className="hidden max-w-[34ch] text-[0.97rem] leading-relaxed text-ink-soft sm:block">
@@ -98,14 +98,14 @@ export default function Programs() {
           <div className="mt-6 grid gap-5 sm:mt-9 sm:gap-6 lg:grid-cols-[minmax(0,420px)_1fr] lg:items-end">
             <div
               key={p.id}
-              className="rounded-[1.75rem] border border-white/70 bg-white/80 p-6 backdrop-blur-sm lift-md sm:p-7"
+              className="rounded-[1.75rem] border border-white/70 bg-white/92 p-6 lift-md sm:p-7"
               style={{ animation: "prog-in 620ms var(--ease-soft) both" }}
             >
               <div className="flex items-center gap-3">
-                <span className="rounded-full px-3 py-1 text-[0.78rem] font-semibold text-white" style={{ background: tone.solid }}>
+                <span className="rounded-full px-3 py-1 text-[0.875rem] font-medium text-white" style={{ background: tone.solid }}>
                   {p.age}
                 </span>
-                <span className="font-display text-[0.95rem] uppercase tracking-[0.14em]" style={{ color: tone.deep }}>
+                <span className="font-display text-[0.95rem] tracking-[0.01em]" style={{ color: tone.deep }}>
                   {p.verb}
                 </span>
               </div>
@@ -188,7 +188,7 @@ export default function Programs() {
           <ol className="mt-7 flex gap-2" aria-label="Programs">
             {programs.map((pr, k) => (
               <li key={pr.id} className="flex-1">
-                <span className="block h-1.5 rounded-full transition-all duration-500"
+                <span className="block h-1.5 rounded-full transition-colors duration-500"
                   style={{ background: k <= active ? TONE[pr.tone].solid : "var(--color-hairline)" }} />
               </li>
             ))}

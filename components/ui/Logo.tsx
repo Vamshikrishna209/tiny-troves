@@ -8,7 +8,7 @@ export default function Logo({ compact = false, dark = false }: { compact?: bool
   const h = compact ? 38 : 46;
   return (
     <span
-      className={`inline-flex items-center transition-all duration-500 ${
+      className={`inline-flex items-center transition-[background-color,padding] duration-300 ${
         dark ? "rounded-2xl bg-cream px-2.5 py-1" : ""
       }`}
     >
@@ -18,7 +18,7 @@ export default function Logo({ compact = false, dark = false }: { compact?: bool
         width={166}
         height={70}
         priority
-        className="w-auto transition-all duration-500"
+        className="w-auto transition-[height] duration-300"
         style={{ height: h }}
       />
     </span>

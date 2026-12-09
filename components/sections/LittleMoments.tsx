@@ -14,13 +14,13 @@ export default function LittleMoments() {
     <section className="relative overflow-hidden bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-[40rem] text-center">
-          <p className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
             Little moments
           </p>
           <h2 className="text-title text-ink">
             The firsts nobody
             <br />
-            <span className="italic text-lilac-deep">puts on a report card.</span>
+            <span className=" text-lilac-deep">puts on a report card.</span>
           </h2>
         </Reveal>
 
