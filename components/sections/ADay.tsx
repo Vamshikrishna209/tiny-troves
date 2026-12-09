@@ -107,7 +107,7 @@ export default function ADay() {
                   style={{ background: k <= active ? "var(--color-coral)" : "rgba(255,255,255,0.6)" }}
                 />
                 <span className="mt-2 block text-[0.75rem] font-semibold uppercase tracking-wide text-ink-soft opacity-80 sm:text-[0.8rem]">
-                  {s.time.split(" ")[0]}
+                  {s.short}
                 </span>
               </li>
             ))}

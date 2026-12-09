@@ -1,6 +1,7 @@
 "use client";
 
 import { Glyph } from "@/components/art/Icons";
+import { useEffect, useState } from "react";
 import { useSectionProgress, stepFrom } from "@/lib/hooks";
 import { philosophy } from "@/lib/content";
 
@@ -14,7 +15,11 @@ const TONE: Record<string, { bg: string; fg: string; ring: string }> = {
 
 export default function Welcome() {
   const [ref, progress] = useSectionProgress<HTMLDivElement>();
-  const active = stepFrom(progress, philosophy.length);
+  const scrollStep = stepFrom(progress, philosophy.length);
+  // A click overrides the scroll-driven step until the reader scrolls on to the next one.
+  const [picked, setPicked] = useState<number | null>(null);
+  useEffect(() => setPicked(null), [scrollStep]);
+  const active = picked ?? scrollStep;
   const current = philosophy[active];
   const tone = TONE[current.tone];
 
@@ -74,8 +79,10 @@ export default function Welcome() {
             <ol className="mt-8 flex flex-wrap gap-2" aria-label="Our philosophy">
               {philosophy.map((p, i) => (
                 <li key={p.key}>
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-all duration-500"
+                  <button
+                    type="button"
+                    onClick={() => setPicked(i)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-all duration-500 hover:-translate-y-0.5"
                     style={{
                       borderColor: i === active ? TONE[p.tone].ring : "var(--color-hairline)",
                       background: i === active ? TONE[p.tone].ring : "transparent",
@@ -84,7 +91,7 @@ export default function Welcome() {
                     aria-current={i === active ? "step" : undefined}
                   >
                     {p.label}
-                  </span>
+                  </button>
                 </li>
               ))}
             </ol>
@@ -158,9 +165,13 @@ export default function Welcome() {
                 const on = i === active;
                 const t = TONE[p.tone];
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={p.key}
-                    className="absolute grid place-items-center rounded-[1.4rem] transition-all duration-700 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+                    onClick={() => setPicked(i)}
+                    aria-label={p.label}
+                    aria-pressed={on}
+                    className="absolute grid cursor-pointer place-items-center rounded-[1.4rem] transition-all duration-700 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
                     style={{
                       left: `${x}%`,
                       top: `${y}%`,
@@ -177,7 +188,7 @@ export default function Welcome() {
                     }}
                   >
                     {Glyph[p.icon]({ className: on ? "h-8 w-8" : "h-6 w-6" })}
-                  </div>
+                  </button>
                 );
               })}
             </div>

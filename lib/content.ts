@@ -14,7 +14,7 @@ export const school = {
   name: "Tiny Troves",
   legalName: "Tiny Troves Preschool",
   tagline: "A little world for big imaginations.",
-  ages: "2 to 6 years",
+  ages: "1.5 to 6 years",
   email: "tinytrovespreschool@gmail.com",
   phones: ["+91 89714 98214", "+91 91088 76006"],
   whatsapp: "919108876006",
@@ -51,12 +51,20 @@ export const nav = [
 
 export const philosophy = [
   {
+    key: "care",
+    label: "Care",
+    icon: "heart",
+    line: "A child who feels safe is a child who is ready to learn.",
+    body: "Familiar faces, small groups and a calm room — so every child feels seen and settled before the day's learning even begins.",
+    tone: "coral",
+  },
+  {
     key: "play",
     label: "Play",
     icon: "ball",
     line: "Play is how a two-year-old does serious research.",
     body: "Sorting, stacking, pretending, negotiating — the games look simple. The thinking underneath them isn't.",
-    tone: "coral",
+    tone: "yolk",
   },
   {
     key: "explore",
@@ -82,57 +90,63 @@ export const philosophy = [
     body: "Small groups mean children practise waiting, asking and making up again — with a grown-up nearby who noticed.",
     tone: "sky",
   },
-  {
-    key: "grow",
-    label: "Grow",
-    icon: "plant",
-    line: "One morning they hang up their own bag. That's the milestone.",
-    body: "Independence is built in tiny, unglamorous repetitions until a child believes: I can do this myself.",
-    tone: "yolk",
-  },
 ] as const;
 
 /* ------------------------------------------------------------ A DAY HERE */
-/* Timings transcribed from the live site's session table. */
+/* Timings per the school's current daily schedule (change request #4). */
 
 export const daySteps = [
   {
-    time: "8:00 – 10:00 am",
+    time: "9:00 – 10:00 am",
+    short: "9:00",
     title: "Arrive & settle",
-    kicker: "Early drop-off",
-    body: "Shoes off, bag on the hook, a hello by name at the door. Mornings are slow on purpose — a child who arrives calm learns better all day.",
+    kicker: "A gentle start, at each child's pace",
+    body: "We begin with a warm hello and time to settle in. Yoga, meditation, chanting, gratitude and a good stretch help little bodies wake up, while circle time brings everyone together for the day ahead.",
     sky: ["#FFE9C4", "#FFF7E8"],
-    sun: 0.16,
+    sun: 0.1,
   },
   {
-    time: "10:30 am – 12:00 pm",
+    time: "10:00 am – 12:00 noon",
+    short: "10:00",
     title: "Explore & learn",
-    kicker: "Morning session",
-    body: "Circle time, then the room opens up — letters and numbers, water and sand, books, blocks and a great deal of negotiating over who gets the red one.",
+    kicker: "Curiosity opens the door",
+    body: "Now the room comes alive. Children explore letters and numbers, pour and splash at the water table, dig in the sand, browse books and build with blocks. There's plenty to discover — and sometimes a little negotiating over who gets the red one. A snack break at 11:00 am gives everyone a moment to recharge before exploring some more.",
     sky: ["#CFEAF8", "#FFF9EC"],
-    sun: 0.42,
+    sun: 0.3,
   },
   {
-    time: "12:00 – 1:00 pm",
-    title: "Lunch & little conversations",
-    kicker: "Lunch",
-    body: "Everyone eats together. Children serve themselves where they can, clear their own plate, and talk — mostly about dinosaurs.",
+    time: "12:00 – 1:30 pm",
+    short: "12:00",
+    title: "Create, move & share",
+    kicker: "Learning happens in many ways",
+    body: "Creative activities, sports, value-based learning, Tiny Talks and our Tiny Thinkers Lab invite children to make, move, wonder and share their ideas. Weekly experiences bring fresh opportunities to try something new and learn together.",
     sky: ["#BFE3F5", "#FFF4DE"],
+    sun: 0.5,
+  },
+  {
+    time: "1:00 pm",
+    short: "1:00",
+    title: "Lunch for Day Care children",
+    kicker: "Day Care",
+    body: "Children staying for Day Care pause for lunch before their longer afternoon begins.",
+    sky: ["#B9E0F4", "#FFF1D8"],
     sun: 0.62,
   },
   {
-    time: "2:00 – 4:00 pm",
-    title: "Discover & play",
-    kicker: "Afternoon session",
-    body: "Outdoors when the weather allows: climbing, running, digging. Indoors: paint, music, dress-up and stories on the mat.",
+    time: "1:30 – 2:00 pm",
+    short: "1:30",
+    title: "Tidy up & say goodbye",
+    kicker: "A happy ending to the preschool day",
+    body: "The day winds down with a tidy-up song, a goodbye at the gate and a little note for you about what your child actually did today — not a form letter.",
     sky: ["#F8D9B0", "#FFEFD6"],
-    sun: 0.82,
+    sun: 0.76,
   },
   {
-    time: "3:30 pm",
-    title: "Home with a smile",
-    kicker: "Full day care ends 3:30 pm",
-    body: "A tidy-up song, a goodbye at the gate, and a short note to you about what your child actually did today — not a form letter.",
+    time: "1:00 – 5:00 pm",
+    short: "Day Care",
+    title: "Lunch, rest & a little more play",
+    kicker: "Day Care",
+    body: "For children staying on, the day continues at a gentler pace. After lunch, it's time to rest from 2:00 – 3:30 pm. Once everyone is up and refreshed, there's time for some relaxed play before heading home at 5:00 pm.",
     sky: ["#F7C39A", "#FFE2C0"],
     sun: 0.95,
   },
@@ -142,12 +156,12 @@ export const daySteps = [
 
 export const programs = [
   {
-    id: "toddler",
-    name: "Toddler",
+    id: "playgroup",
+    name: "Playgroup",
     verb: "Discover",
-    age: "2 – 3 years",
+    age: "1.5 – 3 years",
     body: "First mornings away from home, taken gently. Sensory play, movement, songs, and the beginning of friendships.",
-    milestones: ["Settling in happily", "Sensory & messy play", "First words with friends", "Simple routines"],
+    milestones: ["Settling in happily", "Sensory & messy play", "First words with friends"],
     tone: "coral",
   },
   {
@@ -182,11 +196,11 @@ export const programs = [
 /* ------------------------------------------------------------- APPROACH */
 
 export const approach = [
+  { key: "care", label: "Care", blurb: "Feel safe, seen and settled.", detail: "Familiar faces, small groups and gentle routines. A child who feels cared for is free to be curious." },
   { key: "play", label: "Play", blurb: "Learn through curiosity.", detail: "Children choose, test and repeat. We watch what they reach for and build the next day around it." },
-  { key: "create", label: "Create", blurb: "Express ideas through art and imagination.", detail: "Paint, clay, music, dress-up and cardboard. The point is the deciding, not the finished object." },
   { key: "explore", label: "Explore", blurb: "Discover the world around them.", detail: "Water, soil, seeds, magnets, weather. Questions are answered with 'let's find out' more often than with a fact." },
+  { key: "create", label: "Create", blurb: "Express ideas through art and imagination.", detail: "Paint, clay, music, dress-up and cardboard. The point is the deciding, not the finished object." },
   { key: "connect", label: "Connect", blurb: "Build friendships and confidence.", detail: "Small groups, mixed play, and adults who coach children through the hard social moments instead of solving them." },
-  { key: "grow", label: "Grow", blurb: "Develop independence and foundational skills.", detail: "Bags, buttons, plates and pencils. Literacy and numeracy grow inside routines a child can own." },
 ] as const;
 
 /* --------------------------------------------------------- SAFETY & CARE */
@@ -243,12 +257,12 @@ export const admissionSteps = [
 /* ------------------------------------------------------------------- FAQ */
 
 export const faqs = [
-  { q: "What age groups do you accept?", a: "Children from 2 to 6 years, across four programs: Toddler (2–3), Nursery (3–4), Jr. KG (4–5) and Sr. KG (5–6)." },
-  { q: "What are the school timings?", a: "The school is open Monday to Saturday, 8:30 am to 5:00 pm. Early drop-off runs 8:00–10:00 am, the morning session 10:30 am–12:00 pm, lunch 12:00–1:00 pm and the afternoon session 2:00–4:00 pm. Full day care runs 8:30 am to 3:30 pm." },
+  { q: "What age groups do you accept?", a: "Children from 1.5 to 6 years, across four programs: Playgroup (1.5–3), Nursery (3–4), Jr. KG (4–5) and Sr. KG (5–6)." },
+  { q: "What are the school timings?", a: "The preschool day runs 9:00 am to 2:00 pm: arrive and settle 9:00–10:00 am, explore and learn 10:00 am–12:00 noon (with a snack break at 11:00 am), create, move and share 12:00–1:30 pm, and tidy up and goodbye 1:30–2:00 pm. Day Care runs 1:00–5:00 pm, with lunch, rest from 2:00–3:30 pm and some relaxed play before home time at 5:00 pm." },
   { q: "Do you offer a trial session?", a: "Yes — we offer a free trial session so your child can spend real time in the classroom before you decide. Please call ahead so we can plan the day around them." },
-  { q: "What does a typical day look like?", a: "Arrival and settling, circle time, a morning learning session, lunch together, an afternoon of outdoor and creative play, then tidy-up and home. The rhythm stays the same daily — young children rely on predictability." },
+  { q: "What does a typical day look like?", a: "Arrival and settling with yoga and circle time, a morning of exploring and learning, creative and active play, then a tidy-up song and goodbye at 2:00 pm. Children staying for Day Care have lunch, a rest and some relaxed play until 5:00 pm. The rhythm stays the same daily — young children rely on predictability." },
   { q: "How large are the classes?", a: "Deliberately small. Group sizes are capped so every child gets individual attention; we'll tell you the exact current numbers for your child's age group when you visit." },
-  { q: "What programs are available?", a: "Toddler (2–3 years), Nursery (3–4 years), Jr. KG (4–5 years) and Sr. KG (5–6 years). Each builds on the last, from sensory exploration through to Grade 1 readiness." },
+  { q: "What programs are available?", a: "Playgroup (1.5–3 years), Nursery (3–4 years), Jr. KG (4–5 years) and Sr. KG (5–6 years). Each builds on the last, from sensory exploration through to Grade 1 readiness." },
   { q: "What does my child need to bring?", a: "A water bottle, a spare set of clothes, and a bag they can carry themselves. We'll share a short, specific list for your child's program when you enrol." },
   { q: "How do you handle meals?", a: "Freshly prepared, age-appropriate meals are served and eaten together. Tell us about any allergies or dietary needs at admission and we'll record and respect them." },
   { q: "How do you ensure children's safety?", a: "A single supervised entry point, gated outdoor play, an authorised pick-up list, first-aid trained staff on site, and daily checks of all play and eating areas." },

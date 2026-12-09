@@ -18,8 +18,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const description =
-  "Tiny Troves is a preschool in Anekal, Bengaluru for children aged 2 to 6 — " +
-  "a second home where curiosity leads the day. Toddler, Nursery, Jr. KG and Sr. KG " +
+  "Tiny Troves is a preschool in Anekal, Bengaluru for children aged 1.5 to 6 — " +
+  "a second home where curiosity leads the day. Playgroup, Nursery, Jr. KG and Sr. KG " +
   "programs, small classes and an open-door policy. Book a visit.";
 
 export const metadata: Metadata = {

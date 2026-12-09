@@ -7,7 +7,7 @@ import { Arrow, Button } from "./Button";
 const Ctx = createContext<{ open: () => void }>({ open: () => {} });
 export const useVisitDialog = () => useContext(Ctx);
 
-const PROGRAMS = ["Toddler (2–3)", "Nursery (3–4)", "Jr. KG (4–5)", "Sr. KG (5–6)", "Not sure yet"];
+const PROGRAMS = ["Playgroup (1.5–3)", "Nursery (3–4)", "Jr. KG (4–5)", "Sr. KG (5–6)", "Not sure yet"];
 
 export function VisitDialogProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = useState(false);
@@ -149,6 +149,10 @@ function Dialog({ onClose }: { onClose: () => void }) {
 
           <p className="mt-4 text-center text-[0.82rem] text-ink-mute">
             Prefer to talk?{" "}
+            <a href={`https://wa.me/${school.whatsapp}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-coral-deep underline-offset-2 hover:underline">
+              Chat on WhatsApp
+            </a>{" "}
+            ·{" "}
             <a href={`tel:${school.phones[0].replace(/\s/g, "")}`} className="font-semibold text-coral-deep underline-offset-2 hover:underline">
               {school.phones[0]}
             </a>{" "}

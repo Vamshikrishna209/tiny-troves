@@ -9,6 +9,12 @@ const WIDTH: Record<string, string> = {
   md: "w-[74vw] sm:w-[34vw] lg:w-[25vw]",
   lg: "w-[86vw] sm:w-[42vw] lg:w-[32vw]",
 };
+/** Tile widths in vw per breakpoint (mirrors WIDTH above) plus the rail gap, used to size the scroll travel. */
+const VW = {
+  mobile: { sm: 62, md: 74, lg: 86, gap: 4.3 },
+  tablet: { sm: 27, md: 34, lg: 42, gap: 2.4 },
+  desktop: { sm: 19, md: 25, lg: 32, gap: 1.7 },
+} as const;
 const HEIGHT: Record<string, string> = {
   sm: "h-[34vh] sm:h-[42vh]",
   md: "h-[44vh] sm:h-[54vh]",
@@ -22,10 +28,14 @@ const HEIGHT: Record<string, string> = {
  */
 export default function Gallery() {
   const [ref, progress] = useSectionProgress<HTMLDivElement>();
-  const isDesktop = useMediaQuery("(min-width: 640px)");
+  const isTablet = useMediaQuery("(min-width: 640px)");
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
-  // How far the rail must travel so the last tile clears the viewport.
-  const travel = isDesktop ? 205 : 430;
+  // How far the rail must travel so the last tile clears the viewport
+  // (rail has 7vw padding each side).
+  const w = isDesktop ? VW.desktop : isTablet ? VW.tablet : VW.mobile;
+  const railWidth = gallery.reduce((sum, g) => sum + w[g.span], 0) + w.gap * (gallery.length - 1);
+  const travel = Math.max(0, railWidth + 14 - 100);
   const x = -progress * travel;
 
   const activeIndex = Math.min(
@@ -35,7 +45,7 @@ export default function Gallery() {
   const activeCategory = gallery[activeIndex].category;
 
   return (
-    <section id="gallery" ref={ref} className="relative" style={{ height: "300vh" }}>
+    <section id="gallery" ref={ref} className="relative" style={{ height: `${Math.max(300, gallery.length * 30)}vh` }}>
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden bg-paper pt-16 sm:pt-0">
         {/* heading */}
         <div className="mx-auto w-full max-w-7xl px-5 pb-6 sm:px-8">

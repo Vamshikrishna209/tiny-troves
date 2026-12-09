@@ -1,6 +1,7 @@
 "use client";
 
 import { Arrow, Button } from "@/components/ui/Button";
+import Logo from "@/components/ui/Logo";
 import { useVisitDialog } from "@/components/ui/VisitDialog";
 import { useEffect } from "react";
 import { registerNavSurface, unregisterNavSurface } from "@/lib/navSurface";
@@ -90,6 +91,14 @@ export default function Footer() {
                 Book a Visit <Arrow />
               </Button>
               <a
+                href={`https://wa.me/${school.whatsapp}?text=${encodeURIComponent("Hello Tiny Troves! I'd like to know more about admissions.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-display text-[0.98rem] transition-colors hover:border-white/60 hover:bg-white/5"
+              >
+                Chat on WhatsApp <Arrow />
+              </a>
+              <a
                 href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -152,18 +161,9 @@ export default function Footer() {
 
         {/* ------------------------------------------------------ colophon */}
         <div className="mt-16 flex flex-col items-start gap-4 border-t border-white/12 pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <span className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-coral">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4 11h16v7.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5V11Z" fill="#fff" opacity="0.95" />
-                <path d="M4 11a8 8 0 0 1 16 0" fill="#fff" opacity="0.55" />
-                <path d="M12 2.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="var(--color-yolk)" />
-              </svg>
-            </span>
-            <span className="font-display text-[1.05rem]">Tiny Troves Preschool</span>
-          </span>
+          <Logo dark />
           <p className="text-[0.84rem] text-[#E9E2D2]/50">
-            © {new Date().getFullYear()} {school.legalName}. Ages {school.ages}, Anekal, Bengaluru.
+            Copyright © 2026 Tiny Troves Preschool. All Rights Reserved.
           </p>
         </div>
       </div>

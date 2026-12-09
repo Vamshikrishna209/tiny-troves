@@ -5,20 +5,21 @@ import { Glyph } from "@/components/art/Icons";
 import { useInView } from "@/lib/hooks";
 import { approach } from "@/lib/content";
 
-const ICONS = ["ball", "brush", "leaf", "puzzle", "plant"];
+const ICONS = ["heart", "ball", "leaf", "brush", "puzzle"];
+// Same tone per idea as the Welcome section: Care · Play · Explore · Create · Connect.
 const HUES = [
   "var(--color-coral)",
-  "var(--color-lilac)",
-  "var(--color-sage)",
-  "var(--color-sky)",
   "var(--color-yolk)",
+  "var(--color-sage)",
+  "var(--color-lilac)",
+  "var(--color-sky)",
 ];
 const DEEP = [
   "var(--color-coral-deep)",
-  "var(--color-lilac-deep)",
-  "var(--color-sage-deep)",
-  "var(--color-sky-deep)",
   "var(--color-yolk-deep)",
+  "var(--color-sage-deep)",
+  "var(--color-lilac-deep)",
+  "var(--color-sky-deep)",
 ];
 
 export default function Approach() {
@@ -87,16 +88,16 @@ export default function Approach() {
               <circle cx="200" cy="200" r="60" fill="#fff" />
             </svg>
 
-            {/* centre glyph */}
+            {/* centre: the one idea everything points to */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-              <div key={cur.key} style={{ animation: "eco-in 520ms var(--ease-swing) both" }}>
-                <span className="mx-auto grid h-14 w-14 place-items-center" style={{ color: DEEP[active] }}>
-                  {Glyph[ICONS[active]]({ className: "h-11 w-11" })}
-                </span>
-                <span className="mt-1 block font-display text-[1.15rem] uppercase tracking-wide" style={{ color: DEEP[active] }}>
-                  {cur.label}
-                </span>
-              </div>
+              <span className="mx-auto grid h-12 w-12 place-items-center transition-colors duration-700" style={{ color: DEEP[active] }}>
+                {Glyph.star({ className: "h-10 w-10" })}
+              </span>
+              <span className="mt-1 block font-display text-[1.05rem] leading-[1.05] transition-colors duration-700" style={{ color: DEEP[active] }}>
+                Every Child
+                <br />
+                Shines
+              </span>
             </div>
 
             {/* orbit nodes */}

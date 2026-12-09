@@ -25,7 +25,7 @@ with the school before this goes to production.** All of it lives in one file,
 | Email | tinytrovespreschool@gmail.com | Still monitored? |
 | Address | Sai Prashant Enclave, #298 Palm Grove Apartment, Naganayakanahalli, Marasur Post, Anekal – 562106 | Exact and current? |
 | Hours | Mon–Sat 8:30 am–5:00 pm, Sun closed | Still accurate? |
-| Session timings | 8:00–10:00, 10:30–12:00, 12:00–1:00, 2:00–4:00, full day to 3:30 | Still accurate? |
+| Daily schedule | Preschool 9:00 am–2:00 pm; Day Care 1:00–5:00 pm | Matches change request #4 |
 | Free trial session | Advertised in FAQ + admissions | **Still offered?** |
 | Open-door policy | Advertised in admissions + invitation | Still true? |
 | Class sizes | Described as "small", exact numbers deliberately not stated | Publish real ratios if you want |
