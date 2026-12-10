@@ -1,90 +1,95 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Plus_Jakarta_Sans } from "next/font/google";
-import { school } from "@/lib/content";
+import localFont from "next/font/local";
+import { isIndexable, site, siteUrl } from "@/lib/site";
+import { homeJsonLd, serializeJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Self-hosted (Latin subset, variable weight) so builds never depend on
+// fetching from Google Fonts — that fetch failed intermittently on Vercel.
+const fredoka = localFont({
+  src: "./fonts/fredoka-latin-var.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-fredoka",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+const jakarta = localFont({
+  src: [
+    { path: "./fonts/plus-jakarta-sans-latin-var.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-italic-latin-var.woff2", weight: "200 800", style: "italic" },
+  ],
   variable: "--font-jakarta",
   display: "swap",
 });
 
-const description =
-  `Tiny Troves is a preschool at ${school.area}, Bengaluru for children aged 1.5 to 6 — ` +
-  "a second home where curiosity leads the day. Playgroup, Nursery, Jr. KG and Sr. KG " +
-  "programs, small classes and an open-door policy. Book a visit.";
-
+/*
+ * All URLs resolve against metadataBase, which comes from NEXT_PUBLIC_SITE_URL
+ * (see lib/site.ts), so a domain change is one environment variable.
+ */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tinytrovespreschool.in"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Tiny Troves Preschool — A little world for big imaginations",
-    template: "%s · Tiny Troves Preschool",
+    default: site.title,
+    template: `%s | ${site.name}`,
   },
-  description,
-  keywords: [
-    "preschool Chandapura", "preschool Marsur Gate", "playschool Marasur", "preschool Naganayakanahalli",
-    "kindergarten Bengaluru", "Tiny Troves Preschool", "daycare Chandapura",
-  ],
+  description: site.description,
+  applicationName: site.name,
+  keywords: [...site.keywords],
+  category: "education",
+  alternates: { canonical: "/" },
+  robots: isIndexable
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      }
+    : { index: false, follow: false },
   openGraph: {
     type: "website",
-    locale: "en_IN",
-    url: "https://tinytrovespreschool.in",
-    siteName: school.legalName,
-    title: "Tiny Troves Preschool — A little world for big imaginations",
-    description,
+    locale: site.locale,
+    url: "/",
+    siteName: site.legalName,
+    title: site.title,
+    description: site.socialDescription,
+    images: [site.ogImage],
   },
-  twitter: { card: "summary_large_image", title: school.legalName, description },
-  robots: { index: true, follow: true },
-  alternates: { canonical: "/" },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.socialDescription,
+    images: [{ url: site.ogImage.url, alt: site.ogImage.alt }],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
+  appleWebApp: { title: site.name },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFBF3",
+  themeColor: site.themeColor,
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
-/** Local-business structured data — meaningful for a neighbourhood preschool. */
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Preschool",
-  name: school.legalName,
-  description,
-  url: "https://tinytrovespreschool.in",
-  email: school.email,
-  telephone: school.phones,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: school.address.lines.join(", "),
-    addressLocality: school.address.city,
-    addressRegion: "Karnataka",
-    postalCode: school.address.pin,
-    addressCountry: "IN",
-  },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "08:30",
-      closes: "17:00",
-    },
-  ],
-  sameAs: school.social.map((s) => s.href),
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${fredoka.variable} ${jakarta.variable}`}>
+    <html lang={site.language} className={`${fredoka.variable} ${jakarta.variable}`}>
       <body>
         <a
           href="#welcome"
@@ -95,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd()) }}
         />
       </body>
     </html>

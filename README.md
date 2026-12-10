@@ -157,12 +157,56 @@ book rather than fifteen separate designs:
 - One `<h1>`, no skipped heading levels, all controls named, all images have alt text.
 - No horizontal scroll at 375 px; smallest rendered text is 11.5 px (UI labels only).
 - Off-screen ambient animation is paused via IntersectionObserver.
-- `Preschool` structured data, sitemap and robots are generated at build time.
+
+---
+
+## SEO, social previews & favicons
+
+One config file, `lib/site.ts`, holds the public URL, title, descriptions,
+keywords and the social image. Everything else reads from it:
+
+| Output | Source |
+|---|---|
+| `<title>`, description, canonical, robots, Open Graph, X card, icons, manifest link | `metadata` in `app/layout.tsx` (Next.js Metadata API, prerendered into the HTML) |
+| `/sitemap.xml` | `app/sitemap.ts` |
+| `/robots.txt` | `app/robots.ts` |
+| JSON-LD (`Preschool` + `WebSite` + `WebPage` graph) | `lib/structured-data.ts` |
+| `/site.webmanifest` | `public/site.webmanifest` |
+
+**Structured data only uses facts already shown on the page** (footer address,
+phones, email, hours, social links). No ratings, reviews or accreditation.
+
+**Preview deployments are never indexed.** On Vercel, anything other than the
+production deployment gets `noindex` and a disallow-all robots.txt.
+
+### Brand assets
+
+Favicons, app icons and the 1200 × 630 social card (`public/og-image.png`) are
+generated from vector sources in `scripts/brand/`. The mark is redrawn from the
+logo's badge: the blue night-sky disc, the child looking up, the gold star.
+
+```bash
+npm run generate:brand   # rewrites the files below in /public
+```
+
+`favicon.svg`, `favicon.ico` (16/32/48), `favicon-{16,32,48}x….png`,
+`apple-touch-icon.png` (180), `android-chrome-{192,512}x….png`,
+`android-chrome-maskable-512x512.png`, `og-image.png`. The social card's text
+uses Arial Rounded MT Bold, which ships with macOS.
 
 ---
 
 ## Deploying
 
 Fully static — `npm run build` then deploy to Vercel, Netlify, or any Node host.
-Update the domain in `app/layout.tsx` (`metadataBase`), `app/sitemap.ts` and
-`app/robots.ts` if it ever changes.
+
+### Connecting the custom domain
+
+1. Add the domain in Vercel → Project → Settings → Domains.
+2. Set `NEXT_PUBLIC_SITE_URL` (Production) to the new origin, e.g.
+   `https://www.your-domain.com`. See `.env.example`.
+3. Redeploy. Canonical URLs, Open Graph, the sitemap, robots.txt and structured
+   data all switch over. Unset, it falls back to `https://tiny-troves.vercel.app`.
+4. Make the old `*.vercel.app` URL redirect to the new domain (Vercel does this
+   when you set the custom domain as primary), then submit
+   `/sitemap.xml` in Google Search Console.

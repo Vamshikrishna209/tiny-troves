@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tt-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1776C3"/>
+      <stop offset="0.55" stop-color="#0C66B0"/>
+      <stop offset="1" stop-color="#1E3F95"/>
+    </linearGradient>
+    <mask id="tt-notch" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="56.5" cy="9.5" r="10" fill="#000"/>
+    </mask>
+    <clipPath id="tt-inner"><circle cx="32" cy="33" r="27"/></clipPath>
+  </defs>
+  <circle cx="32" cy="33" r="30" fill="url(#tt-sky)" mask="url(#tt-notch)"/>
+  <path d="M27 46.5C22.5 49.5 17 51 12.5 49.5C16 47.5 17.8 45.6 18.8 43.2C14.5 42.8 10.8 40 9.2 36C13 37.2 16.6 37 19 35.4C15.6 32.2 14.4 28.2 15 24.2C17.6 26.8 20 27.8 22.4 28C23.6 22.4 28.2 18.8 33.6 18.8C39.4 18.8 43.4 22.6 44.3 27.4C44.8 29.2 46.2 30.2 47.8 31.4C48.3 32.4 47 33.4 45.3 33.8C45.8 35 45.3 36.4 44.2 37C44.3 38.6 43.2 40.2 41.2 41C39.8 41.6 38.4 41.8 37.2 41.8L38.2 47.6C44.5 48.6 50.5 52 55 59L55 70L8 70L8 58C13 52.5 20 49 27 46.5Z" fill="#fff" clip-path="url(#tt-inner)"/>
+  <path d="M26 5L27.82 9.68L32.5 11.5L27.82 13.32L26 18L24.18 13.32L19.5 11.5L24.18 9.68Z" fill="#FFC72C"/>
+  <circle cx="13.5" cy="20" r="1.9" fill="#FFC72C"/>
+  <circle cx="39" cy="10" r="1.5" fill="#FFC72C" opacity="0.9"/>
+  <path d="M57 4L58.5 7.5L62 9L58.5 10.5L57 14L55.5 10.5L52 9L55.5 7.5Z" fill="#FFC72C"/>
+</svg>
