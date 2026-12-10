@@ -3,33 +3,33 @@
 @theme {
   /* ---- Warm preschool palette ---------------------------------------- */
   --color-cream:      #FFFBF3;
-  --color-paper:      #FDF4E6;
-  --color-sand:       #F6E7D0;
+  --color-paper:      #FFF4E0;
+  --color-sand:       #FBE6C4;
 
-  --color-yolk-50:    #FFF6DC;
-  --color-yolk:       #FFD066;
-  --color-yolk-deep:  #F2AE2B;
+  --color-yolk-50:    #FFF1C2;
+  --color-yolk:       #FFC933;
+  --color-yolk-deep:  #F5A300;
 
-  --color-sky-50:     #EAF6FC;
-  --color-sky:        #8ECFEC;
-  --color-sky-deep:   #3E9CC6;
+  --color-sky-50:     #DDF2FE;
+  --color-sky:        #62C2F2;
+  --color-sky-deep:   #1590D1;
 
-  --color-sage-50:    #EDF4EA;
-  --color-sage:       #A3C89C;
-  --color-sage-deep:  #5F8F5E;
+  --color-sage-50:    #E4F7DB;
+  --color-sage:       #86D46E;
+  --color-sage-deep:  #3F9B3A;
 
-  --color-coral-50:   #FFEDE7;
-  --color-coral:      #FF8C71;
-  --color-coral-deep: #E1573A;
+  --color-coral-50:   #FFE6DC;
+  --color-coral:      #FF7A59;
+  --color-coral-deep: #EC4F2C;
 
-  --color-peach:      #FFC9A6;
-  --color-lilac:      #C6B9EA;
-  --color-lilac-deep: #8874C9;
+  --color-peach:      #FFB98A;
+  --color-lilac:      #B49CF5;
+  --color-lilac-deep: #7755DD;
 
   /* Warm ink, never pure black */
   --color-ink:        #33302B;
   --color-ink-soft:   #5C544A;
-  --color-ink-mute:   #8A8074;
+  --color-ink-mute:   #7D7367;
   --color-hairline:   #E8DCC8;
 
   /* ---- Type ----------------------------------------------------------- */
@@ -78,6 +78,14 @@
 @utility text-display {
   font-size: clamp(2.6rem, 1.2rem + 6.2vw, 6.5rem);
   line-height: 0.98;
+  letter-spacing: -0.028em;
+}
+/* The hero headline runs to three longer lines, so it is set a size down
+   from text-display and tracks the viewport closely enough that the longest
+   line ("and every child shines.") never wraps on a phone. */
+@utility text-hero {
+  font-size: clamp(1.5rem, 9.4vw - 4px, 4rem);
+  line-height: 1.02;
   letter-spacing: -0.028em;
 }
 @utility text-title {
@@ -138,11 +146,24 @@
   to { stroke-dashoffset: 0; }
 }
 
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
 @utility animate-bob      { animation: bob 5s var(--ease-soft) infinite; }
 @utility animate-sway     { animation: sway 6s ease-in-out infinite; transform-origin: bottom center; }
 @utility animate-swing    { animation: swing-arc 4.2s ease-in-out infinite; transform-origin: top center; }
 @utility animate-twinkle  { animation: twinkle 3.4s ease-in-out infinite; }
 @utility animate-flutter  { animation: flutter 9s ease-in-out infinite; }
+@utility animate-spin-slow { animation: spin-slow 50s linear infinite; }
+
+/* Parts of the hero picture that play back when poked (components/hero/toys). */
+.toy {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: 5px;
+}
+.toy:focus:not(:focus-visible) { outline: none; }
 
 /* Ambient motion stops when the section leaves the viewport.
    Set by IntersectionObserver in lib/useAmbient — saves battery on mobile. */

@@ -80,9 +80,41 @@ Files referenced but not yet supplied:
 
 ## How it's built
 
-**No animation library.** All motion is CSS keyframes plus a handful of small
-hooks, which is why the page ships ~142 kB of first-load JS and prerenders to
-static HTML.
+**Almost no animation library.** Below the hero, all motion is CSS keyframes plus
+a handful of small hooks, and the page prerenders to static HTML. The hero is the
+one exception: it uses [Motion](https://motion.dev) (`motion/react`, loaded through
+`LazyMotion` so only the lean `domAnimation` feature set ships) for springs,
+gestures and the pieces that appear and leave.
+
+### The hero plays back
+
+The opening picture is a toy box. Nine things in it respond when poked, and a
+small hunt under the headline keeps count ("3 of 9 found").
+
+| Toy | What it does |
+|---|---|
+| Sun | Asleep until poked, then opens its eyes and puts its rays out |
+| Clouds | Rain for a moment; the first shower draws a rainbow over the school |
+| School door | Opens, and a child comes to see who it is |
+| Swing | A real pendulum: each poke is a push, and it settles on its own |
+| Big tree | Shakes and drops leaves |
+| Reader | Letters, then numbers, float up out of her book |
+| Blocks | The tower falls over and restacks itself |
+| Ball | Drag and throw it; it bounces off the ground and the edges of the picture |
+| Children | Hop when poked |
+
+- `components/hero/troves.ts` — the list of toys, their notes, and the context
+  that reports a find.
+- `components/hero/toys.tsx` — one component per toy.
+- `components/hero/kids.tsx` — the children: one shared head, a body per pose.
+- `components/hero/TroveHunt.tsx` — the dots, the count and the line of feedback.
+- `components/hero/Butterfly.tsx` — the butterfly that trails the pointer.
+
+The picture is cropped differently on every screen, so `HeroScene` measures which
+toys are actually visible and the hunt only counts those (nine on a laptop, five
+on a phone). Every toy is a keyboard-focusable button; the ball takes Enter as a
+kick. On phones the picture is a band along the bottom of the hero rather than a
+full-bleed crop, so the whole school fits.
 
 - `lib/hooks.ts` — `useSectionProgress` (0→1 through a tall section, drives every
   scroll-told story), `usePointerParallax` / `useScrollParallax` (write `--px`/`--py`

@@ -88,7 +88,7 @@ export default function Footer() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Button onClick={open} className="!shadow-[0_10px_28px_-12px_rgba(0,0,0,0.65)]">
-                Book a visit <Arrow />
+                Book a Visit <Arrow />
               </Button>
               <a
                 href={`https://wa.me/${school.whatsapp}?text=${encodeURIComponent("Hello Tiny Troves! I'd like to know more about admissions.")}`}

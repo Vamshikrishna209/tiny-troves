@@ -8,7 +8,7 @@ import { philosophy } from "@/lib/content";
 const TONE: Record<string, { bg: string; fg: string; ring: string }> = {
   coral: { bg: "var(--color-coral-50)", fg: "var(--color-coral-deep)", ring: "var(--color-coral)" },
   sage: { bg: "var(--color-sage-50)", fg: "var(--color-sage-deep)", ring: "var(--color-sage)" },
-  lilac: { bg: "#F1ECFB", fg: "var(--color-lilac-deep)", ring: "var(--color-lilac)" },
+  lilac: { bg: "#ECE4FE", fg: "var(--color-lilac-deep)", ring: "var(--color-lilac)" },
   sky: { bg: "var(--color-sky-50)", fg: "var(--color-sky-deep)", ring: "var(--color-sky)" },
   yolk: { bg: "var(--color-yolk-50)", fg: "var(--color-yolk-deep)", ring: "var(--color-yolk)" },
 };
@@ -119,15 +119,15 @@ export default function Welcome() {
                 <g clipPath="url(#welcomeWindow)">
                   {/* sky + ground, both safely clipped to the circle */}
                   <rect x="34" y="34" width="132" height="132" fill="var(--color-sky-50)" />
-                  <path d="M34 122q34-10 66-2t66-6v52H34Z" fill="var(--color-sage)" opacity="0.42" />
-                  <path d="M34 140q32-8 66-1t66-5v32H34Z" fill="var(--color-sage)" opacity="0.72" />
+                  <path d="M34 122q34-10 66-2t66-6v52H34Z" fill="var(--color-sage)" opacity="0.6" />
+                  <path d="M34 140q32-8 66-1t66-5v32H34Z" fill="var(--color-sage)" opacity="0.9" />
 
                   {/* a tree, so the scene has depth */}
                   <g transform="translate(150 138)">
                     <path d="M-2.5 0v-20h5V0Z" fill="#A9805A" />
                     <g className="animate-sway" style={{ transformOrigin: "0px -18px" }}>
                       <circle cx="0" cy="-27" r="13" fill="var(--color-sage)" />
-                      <circle cx="-8" cy="-20" r="9" fill="#96BE90" />
+                      <circle cx="-8" cy="-20" r="9" fill="#76C95F" />
                     </g>
                   </g>
 

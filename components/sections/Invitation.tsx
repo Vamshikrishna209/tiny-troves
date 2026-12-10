@@ -54,7 +54,7 @@ function VisitButton() {
   const { open } = useVisitDialog();
   return (
     <Button onClick={open}>
-      Book a visit <Arrow />
+      Book a Visit <Arrow />
     </Button>
   );
 }

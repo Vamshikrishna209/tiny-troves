@@ -15,7 +15,7 @@ const TONE: Record<string, { solid: string; wash: string; deep: string }> = {
 /** Each station gets its own props, so the child visibly moves through different worlds. */
 function Station({ index, on }: { index: number; on: boolean }) {
   const style = {
-    opacity: on ? 1 : 0.32,
+    opacity: on ? 1 : 0.55,
     transform: on ? "scale(1)" : "scale(0.86)",
     transition: "opacity 700ms var(--ease-soft), transform 700ms var(--ease-soft)",
     transformOrigin: "bottom center",

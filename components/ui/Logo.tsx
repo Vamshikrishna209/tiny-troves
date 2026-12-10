@@ -5,7 +5,7 @@ import Image from "next/image";
  * silhouette, so on dark surfaces it sits on a soft cream chip to stay legible.
  */
 export default function Logo({ compact = false, dark = false }: { compact?: boolean; dark?: boolean }) {
-  const h = compact ? 38 : 46;
+  const h = compact ? 42 : 52;
   return (
     <span
       className={`inline-flex items-center transition-[background-color,padding] duration-300 ${

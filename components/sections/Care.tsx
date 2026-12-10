@@ -18,7 +18,7 @@ function CareScene() {
 
         <g clipPath="url(#careBlob)">
           <rect width="520" height="440" fill="var(--color-sage-50)" />
-          <circle cx="128" cy="100" r="40" fill="var(--color-yolk)" opacity="0.45" />
+          <circle cx="128" cy="100" r="40" fill="var(--color-yolk)" opacity="0.75" />
 
           {/* classroom wall + window */}
           <rect x="60" y="120" width="400" height="180" rx="16" fill="var(--color-paper)" />
@@ -47,8 +47,8 @@ function CareScene() {
           </g>
 
           {/* ground */}
-          <path d="M0 300h520v140H0Z" fill="var(--color-sage)" opacity="0.28" />
-          <ellipse cx="250" cy="392" rx="150" ry="16" fill="var(--color-sage)" opacity="0.3" />
+          <path d="M0 300h520v140H0Z" fill="var(--color-sage)" opacity="0.5" />
+          <ellipse cx="250" cy="392" rx="150" ry="16" fill="var(--color-sage)" opacity="0.55" />
 
           {/* teacher, kneeling to eye level */}
           <g transform="translate(214 380)">

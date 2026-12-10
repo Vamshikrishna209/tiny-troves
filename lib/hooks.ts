@@ -90,6 +90,10 @@ export function usePointerParallax<T extends HTMLElement>(): RefObject<T | null>
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
+    // Listen on the whole section: the scene sits behind the hero copy, so
+    // moves over the text would never reach the scene's own element.
+    const area: HTMLElement = el.closest("section") ?? el;
+
     let frame = 0;
     let tx = 0, ty = 0, cx = 0, cy = 0;
 
@@ -113,11 +117,11 @@ export function usePointerParallax<T extends HTMLElement>(): RefObject<T | null>
 
     const onLeave = () => { tx = 0; ty = 0; if (!frame) frame = requestAnimationFrame(tick); };
 
-    el.addEventListener("pointermove", onMove, { passive: true });
-    el.addEventListener("pointerleave", onLeave, { passive: true });
+    area.addEventListener("pointermove", onMove, { passive: true });
+    area.addEventListener("pointerleave", onLeave, { passive: true });
     return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
+      area.removeEventListener("pointermove", onMove);
+      area.removeEventListener("pointerleave", onLeave);
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);

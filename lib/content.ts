@@ -13,7 +13,7 @@
 export const school = {
   name: "Tiny Troves",
   legalName: "Tiny Troves Preschool",
-  tagline: "A little world for big imaginations.",
+  tagline: "Where Care Meets Joyful Learning. Every Child Shines.",
   ages: "1.5 to 6 years",
   email: "tinytrovespreschool@gmail.com",
   phones: ["+91 89714 98214", "+91 91088 76006"],
@@ -41,7 +41,7 @@ export const nav = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#welcome" },
   { label: "Programs", href: "#programs" },
-  { label: "Our approach", href: "#approach" },
+  { label: "Our Approach", href: "#approach" },
   { label: "Gallery", href: "#gallery" },
   { label: "Admissions", href: "#admissions" },
   { label: "Contact", href: "#contact" },
@@ -195,12 +195,16 @@ export const programs = [
 
 /* ------------------------------------------------------------- APPROACH */
 
+/**
+ * `line` is the short version in the list beside the diagram; `blurb` is the
+ * heading shown when that idea is selected. They are usually the same sentence.
+ */
 export const approach = [
-  { key: "care", label: "Care", blurb: "Feel safe, seen and settled.", detail: "Familiar faces, small groups and gentle routines. A child who feels cared for is free to be curious." },
-  { key: "play", label: "Play", blurb: "Learn through curiosity.", detail: "Children choose, test and repeat. We watch what they reach for and build the next day around it." },
-  { key: "explore", label: "Explore", blurb: "Discover the world around them.", detail: "Water, soil, seeds, magnets, weather. Questions are answered with 'let's find out' more often than with a fact." },
-  { key: "create", label: "Create", blurb: "Express ideas through art and imagination.", detail: "Paint, clay, music, dress-up and cardboard. The point is the deciding, not the finished object." },
-  { key: "connect", label: "Connect", blurb: "Build friendships and confidence.", detail: "Small groups, mixed play, and adults who coach children through the hard social moments instead of solving them." },
+  { key: "care", label: "Care", line: "Feel cared for and ready to learn.", blurb: "Feel cared for and ready to learn.", detail: "Familiar faces, small groups and gentle routines. A child who feels cared for is free to be curious." },
+  { key: "play", label: "Play", line: "Learn through joyful play.", blurb: "Learn through joyful play.", detail: "Children choose, test and repeat. We watch what they reach for and build the next day around it." },
+  { key: "explore", label: "Explore", line: "Follow curiosity and discover by doing.", blurb: "Discover the wonder in everyday things.", detail: "Water, soil, seeds, magnets and weather invite little questions. Children explore, experiment and discover through doing." },
+  { key: "create", label: "Create", line: "Express ideas through art and imagination.", blurb: "Express ideas through art and imagination.", detail: "Paint, clay, music, dress-up and cardboard. The point is the deciding, not the finished object." },
+  { key: "connect", label: "Connect", line: "Build friendships, confidence and independence.", blurb: "Build friendships, confidence and independence.", detail: "Small groups, mixed play, and adults who coach children through the hard social moments instead of solving them." },
 ] as const;
 
 /* --------------------------------------------------------- SAFETY & CARE */

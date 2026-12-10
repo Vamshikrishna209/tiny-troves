@@ -109,7 +109,7 @@ export default function Admissions() {
                   <g
                     key={s.n}
                     style={{
-                      opacity: on ? 1 : 0.28,
+                      opacity: on ? 1 : 0.5,
                       transform: `translateY(${on ? 0 : 10}px)`,
                       transition: "opacity 600ms var(--ease-soft), transform 600ms var(--ease-soft)",
                     }}
@@ -168,7 +168,7 @@ export default function Admissions() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button onClick={open}>
-              Book a visit <Arrow />
+              Book a Visit <Arrow />
             </Button>
             <Button href={`tel:${school.phones[0].replace(/\s/g, "")}`} variant="secondary">
               Talk to Us

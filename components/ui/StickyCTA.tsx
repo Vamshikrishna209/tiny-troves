@@ -49,7 +49,7 @@ export default function StickyCTA() {
           onClick={open}
           className="shrink-0 rounded-full bg-coral px-5 py-3 font-display text-[0.92rem] text-white lift-sm"
         >
-          Book a visit
+          Book a Visit
         </button>
       </div>
     </div>

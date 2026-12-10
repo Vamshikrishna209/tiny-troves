@@ -10,6 +10,7 @@
     "fetch:photos": "node scripts/fetch-photos.mjs"
   },
   "dependencies": {
+    "motion": "^15.0.2",
     "next": "^15.1.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

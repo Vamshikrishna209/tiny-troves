@@ -36,14 +36,14 @@ export default function ADay() {
           }}
         />
         <div
-          className="absolute h-[7vmin] w-[7vmin] rounded-full bg-[#FFE49A]"
+          className="absolute h-[7vmin] w-[7vmin] rounded-full bg-[#FFDB70]"
           style={{ left: `${sunX}%`, top: `${sunY}%`, transform: "translate(-50%, -50%)" }}
         />
 
         {/* --------------------------------------------- landscape base */}
         <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[52%] w-full" aria-hidden="true">
-          <path d="M0 190q300-70 720-16t720-34V420H0Z" fill="var(--color-sage)" opacity="0.34" />
-          <path d="M0 250q340-58 720-6t720-28V420H0Z" fill="var(--color-sage)" opacity="0.6" />
+          <path d="M0 190q300-70 720-16t720-34V420H0Z" fill="var(--color-sage)" opacity="0.5" />
+          <path d="M0 250q340-58 720-6t720-28V420H0Z" fill="var(--color-sage)" opacity="0.8" />
           <g transform="translate(720 262)">
             <rect x="-96" y="-52" width="192" height="112" rx="14" fill="var(--color-paper)" opacity="0.96" />
             <path d="M-112-52 0-118l112 66Z" fill="var(--color-coral-deep)" opacity="0.9" />
@@ -59,13 +59,13 @@ export default function ADay() {
             <g key={k} transform={`translate(${x} ${y}) scale(${sc})`}>
               <path d="M-6 0v-48h12V0Z" fill="#A9805A" opacity="0.9" />
               <g className="animate-sway" style={{ transformOrigin: "0px -44px", animationDelay: `${k * 0.7}s` }}>
-                <circle cx="0" cy="-68" r="34" fill="#8FBB8B" />
-                <circle cx="-24" cy="-50" r="23" fill="#96BE90" />
-                <circle cx="24" cy="-52" r="21" fill="#A3C89C" />
+                <circle cx="0" cy="-68" r="34" fill="#7CCB66" />
+                <circle cx="-24" cy="-50" r="23" fill="#76C95F" />
+                <circle cx="24" cy="-52" r="21" fill="#86D46E" />
               </g>
             </g>
           ))}
-          <path d="M0 330q360-40 720 0t720-8V420H0Z" fill="#8FBE88" />
+          <path d="M0 330q360-40 720 0t720-8V420H0Z" fill="#7CCB66" />
         </svg>
 
         {/* evening stars fade in on the last step */}

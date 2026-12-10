@@ -51,9 +51,9 @@ export default function Approach() {
           </p>
           <h2 className="text-title text-ink">How children learn here</h2>
           <p className="text-lede mx-auto mt-5 max-w-[52ch] text-ink-soft">
-            Not five subjects on a timetable — five things happening at once, all
-            day, in the same room. This is what makes a preschool a developmental
-            environment rather than childcare.
+            At Tiny Troves, children feel cared for, learn through joyful play and
+            grow at their own pace. We nurture curiosity, confidence and the unique
+            spark in every child.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function Approach() {
                 })
               )}
               {/* centre halo */}
-              <circle cx="200" cy="200" r="76" fill={HUES[active]} opacity="0.14"
+              <circle cx="200" cy="200" r="76" fill={HUES[active]} opacity="0.24"
                 style={{ transition: "fill 800ms ease" }} />
               <circle cx="200" cy="200" r="60" fill="#fff" />
             </svg>
@@ -160,7 +160,7 @@ export default function Approach() {
                       className="text-[0.92rem] font-medium transition-colors"
                       style={{ color: i === active ? "var(--color-ink)" : "var(--color-ink-mute)" }}
                     >
-                      {a.blurb}
+                      {a.line}
                     </span>
                   </button>
                 </li>

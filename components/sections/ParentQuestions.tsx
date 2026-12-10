@@ -7,7 +7,7 @@ const TONE: Record<string, { bg: string; fg: string }> = {
   coral: { bg: "var(--color-coral-50)", fg: "var(--color-coral-deep)" },
   yolk: { bg: "var(--color-yolk-50)", fg: "var(--color-yolk-deep)" },
   sage: { bg: "var(--color-sage-50)", fg: "var(--color-sage-deep)" },
-  lilac: { bg: "#F1ECFB", fg: "var(--color-lilac-deep)" },
+  lilac: { bg: "#ECE4FE", fg: "var(--color-lilac-deep)" },
   sky: { bg: "var(--color-sky-50)", fg: "var(--color-sky-deep)" },
 };
 

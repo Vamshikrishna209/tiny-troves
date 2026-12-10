@@ -49,7 +49,7 @@ const PAIRS = [
   ["var(--color-sky-50)", "var(--color-sky)"],
   ["var(--color-sage-50)", "var(--color-sage)"],
   ["var(--color-yolk-50)", "var(--color-yolk)"],
-  ["#F1ECFB", "var(--color-lilac)"],
+  ["#ECE4FE", "var(--color-lilac)"],
 ];
 
 function Illustrated({ seed, label, className }: { seed: number; label: string; className?: string }) {

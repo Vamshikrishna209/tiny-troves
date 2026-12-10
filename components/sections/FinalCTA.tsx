@@ -9,8 +9,8 @@ import { frame, mixHex } from "@/lib/color";
 
 /** Four times of day. The page opened in the morning; it closes under stars. */
 const SKY = [
-  { top: "#BFE6F7", bottom: "#FFF3DC", label: "morning" },
-  { top: "#93CDEA", bottom: "#EAF5FB", label: "afternoon" },
+  { top: "#B5E3FB", bottom: "#FFF3DC", label: "morning" },
+  { top: "#6FC6F1", bottom: "#EAF5FB", label: "afternoon" },
   { top: "#EE9A72", bottom: "#FFD9A6", label: "evening" },
   { top: "#131E42", bottom: "#2C3A6B", label: "night" },
 ];
@@ -63,8 +63,8 @@ export default function FinalCTA() {
             left: `${sunX}%`, top: `${sunY}%`,
             width: "9vmin", height: "9vmin",
             transform: "translate(-50%,-50%)",
-            background: mixHex("#FFE49A", "#FF9A6B", Math.min(1, sunT * 1.1)),
-            boxShadow: `0 0 14vmin 6vmin ${mixHex("#FFE49A", "#FF8A5B", sunT)}55`,
+            background: mixHex("#FFDB70", "#FF9A6B", Math.min(1, sunT * 1.1)),
+            boxShadow: `0 0 14vmin 6vmin ${mixHex("#FFDB70", "#FF8A5B", sunT)}55`,
             opacity: 1 - night,
           }}
         />
@@ -83,43 +83,43 @@ export default function FinalCTA() {
 
         {/* ------------------------------------------------- the school */}
         <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[52%] w-full" aria-hidden="true">
-          <path d="M0 210q320-72 720-18t720-40V460H0Z" fill={mixHex("#A3C89C", "#2E3C66", night)} opacity="0.42" />
-          <path d="M0 268q340-58 720-8t720-30V460H0Z" fill={mixHex("#93C08C", "#26325A", night)} opacity="0.72" />
+          <path d="M0 210q320-72 720-18t720-40V460H0Z" fill={mixHex("#86D46E", "#2E3C66", night)} opacity="0.42" />
+          <path d="M0 268q340-58 720-8t720-30V460H0Z" fill={mixHex("#8AD473", "#26325A", night)} opacity="0.72" />
 
           {/* trees */}
           {[[150, 316, 1], [1290, 322, 0.9], [340, 330, 0.6]].map(([x, y, s], k) => (
             <g key={k} transform={`translate(${x} ${y}) scale(${s})`}>
               <path d="M-7 0v-56h14V0Z" fill={mixHex("#A9805A", "#1B2447", night)} />
               <g className="animate-sway" style={{ transformOrigin: "0px -50px", animationDelay: `${k * 0.8}s` }}>
-                <circle cx="0" cy="-78" r="40" fill={mixHex("#8FBB8B", "#243158", night)} />
-                <circle cx="-28" cy="-58" r="27" fill={mixHex("#96BE90", "#26345C", night)} />
-                <circle cx="28" cy="-60" r="25" fill={mixHex("#A3C89C", "#2A3963", night)} />
+                <circle cx="0" cy="-78" r="40" fill={mixHex("#7CCB66", "#243158", night)} />
+                <circle cx="-28" cy="-58" r="27" fill={mixHex("#76C95F", "#26345C", night)} />
+                <circle cx="28" cy="-60" r="25" fill={mixHex("#86D46E", "#2A3963", night)} />
               </g>
             </g>
           ))}
 
           <g transform="translate(720 318)">
-            <rect x="-118" y="-70" width="236" height="132" rx="16" fill={mixHex("#FDF4E6", "#2B3765", night)} />
-            <path d="M-136-70 0-146l136 76Z" fill={mixHex("#E1573A", "#1D2750", night)} />
+            <rect x="-118" y="-70" width="236" height="132" rx="16" fill={mixHex("#FFF4E0", "#2B3765", night)} />
+            <path d="M-136-70 0-146l136 76Z" fill={mixHex("#EC4F2C", "#1D2750", night)} />
             {/* windows light up as it gets dark */}
             {[-82, 38].map((x) => (
               <rect key={x} x={x} y="-40" width="44" height="44" rx="9"
-                fill={mixHex("#FFD066", "#FFC44D", night)}
+                fill={mixHex("#FFC933", "#FFC44D", night)}
                 style={{ opacity: 0.32 + night * 0.68 }} />
             ))}
-            <path d="M-22 62V14a22 22 0 0 1 44 0v48Z" fill={mixHex("#3E9CC6", "#F2AE2B", night)} style={{ opacity: 0.85 + night * 0.15 }} />
+            <path d="M-22 62V14a22 22 0 0 1 44 0v48Z" fill={mixHex("#1590D1", "#F5A300", night)} style={{ opacity: 0.85 + night * 0.15 }} />
             {/* porch lamp */}
-            <circle cx="0" cy="-2" r="7" fill="#FFE9A8" style={{ opacity: night }} />
-            <circle cx="0" cy="-2" r="20" fill="#FFE9A8" style={{ opacity: night * 0.24 }} />
+            <circle cx="0" cy="-2" r="7" fill="#FFE38A" style={{ opacity: night }} />
+            <circle cx="0" cy="-2" r="20" fill="#FFE38A" style={{ opacity: night * 0.24 }} />
           </g>
 
-          <path d="M0 386q360-36 720 0t720-10V460H0Z" fill={mixHex("#8FBE88", "#1F2A4E", night)} />
+          <path d="M0 386q360-36 720 0t720-10V460H0Z" fill={mixHex("#7CCB66", "#1F2A4E", night)} />
         </svg>
 
         {/* fireflies, only after dusk */}
         <div className="pointer-events-none absolute inset-0" style={{ opacity: night }}>
           {[[22, 72], [34, 80], [68, 74], [79, 82], [56, 86]].map(([x, y], k) => (
-            <span key={k} className="absolute h-1.5 w-1.5 rounded-full bg-[#FFE9A8] animate-flutter"
+            <span key={k} className="absolute h-1.5 w-1.5 rounded-full bg-[#FFE38A] animate-flutter"
               style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${k * 1.5}s`, boxShadow: "0 0 8px 3px rgba(255,233,168,0.55)" }} />
           ))}
         </div>
@@ -145,7 +145,7 @@ export default function FinalCTA() {
 
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Button onClick={open}>
-              Book a visit <Arrow />
+              Book a Visit <Arrow />
             </Button>
             <Button href="#contact" variant="secondary">
               Find us

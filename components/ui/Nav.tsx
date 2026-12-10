@@ -80,7 +80,7 @@ export default function Nav() {
           <div className="flex items-center gap-2">
             <span className="hidden sm:block">
               <Button onClick={open} className="text-[0.9rem]">
-                Book a visit <Arrow />
+                Book a Visit <Arrow />
               </Button>
             </span>
             <button
@@ -149,7 +149,7 @@ export default function Nav() {
 
           <div className="mt-auto space-y-3">
             <Button onClick={() => { setMenu(false); open(); }} className="w-full">
-              Book a visit <Arrow />
+              Book a Visit <Arrow />
             </Button>
             <p className="text-center text-[0.85rem] text-ink-mute">
               <a href={`tel:${school.phones[0].replace(/\s/g, "")}`} className="font-medium text-ink-soft">{school.phones[0]}</a>
