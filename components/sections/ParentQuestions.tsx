@@ -2,27 +2,26 @@
 
 import Reveal from "@/components/ui/Reveal";
 import { parentQuestions } from "@/lib/content";
+import Eyebrow from "@/components/ui/Eyebrow";
 
-const TONE: Record<string, { bg: string; fg: string }> = {
-  coral: { bg: "var(--color-coral-50)", fg: "var(--color-coral-deep)" },
-  yolk: { bg: "var(--color-yolk-50)", fg: "var(--color-yolk-deep)" },
-  sage: { bg: "var(--color-sage-50)", fg: "var(--color-sage-deep)" },
-  lilac: { bg: "#ECE4FE", fg: "var(--color-lilac-deep)" },
-  sky: { bg: "var(--color-sky-50)", fg: "var(--color-sky-deep)" },
+const TONE: Record<string, { bg: string; fg: string; solid: string }> = {
+  coral: { bg: "var(--color-coral-50)", fg: "var(--color-coral-deep)", solid: "var(--color-coral)" },
+  yolk: { bg: "var(--color-yolk-50)", fg: "var(--color-yolk-deep)", solid: "var(--color-yolk)" },
+  sage: { bg: "var(--color-sage-50)", fg: "var(--color-sage-deep)", solid: "var(--color-sage)" },
+  lilac: { bg: "#ECE4FE", fg: "var(--color-lilac-deep)", solid: "var(--color-lilac)" },
+  sky: { bg: "var(--color-sky-50)", fg: "var(--color-sky-deep)", solid: "var(--color-sky)" },
 };
 
 export default function ParentQuestions() {
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-[44rem] text-center">
-          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
-            Why parents choose Tiny Troves
-          </p>
+          <Eyebrow className="mx-auto mb-4">Why parents choose Tiny Troves</Eyebrow>
           <h2 className="text-title text-ink">
             The questions you&apos;re
             <br />
-            <span className=" text-coral-deep">actually asking.</span>
+            <span className="italic text-coral-deep">actually asking.</span>
           </h2>
           <p className="text-lede mx-auto mt-5 max-w-[48ch] text-ink-soft">
             Not a feature list. These are the five things every parent wonders on the
@@ -38,12 +37,12 @@ export default function ParentQuestions() {
             return (
               <Reveal key={p.q} as="li" delay={i * 80} className={wide}>
                 <article
-                  className="group h-full rounded-[1.6rem] border border-hairline/70 p-6 transition-shadow duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:lift-md sm:p-7"
+                  className="group h-full rounded-[1.75rem] p-6 lift-sm transition-shadow duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:lift-md sm:p-7"
                   style={{ background: t.bg }}
                 >
                   <span
-                    className="mb-4 inline-grid h-9 w-9 place-items-center rounded-full bg-white/80 font-display text-[0.95rem]"
-                    style={{ color: t.fg }}
+                    className="mb-4 inline-grid h-10 w-10 place-items-center rounded-full font-display text-[1.15rem] text-ink"
+                    style={{ background: t.solid }}
                   >
                     ?
                   </span>

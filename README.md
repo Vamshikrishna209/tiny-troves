@@ -125,6 +125,22 @@ full-bleed crop, so the whole school fits.
 - `lib/navSurface.ts` — lets the night scene and footer tell the nav to invert.
 - `app/globals.css` — palette, type scale, paper texture, all keyframes.
 
+### One design language
+
+Every section draws from the same small kit, so the page reads as one picture
+book rather than fifteen separate designs:
+
+- `components/ui/Eyebrow.tsx` — the white label pill with a coloured dot that
+  sits above each heading.
+- Heading accents are italic and coloured, as in the hero.
+- `components/art/Scenery.tsx` — trees, hedges, flowers, clouds and the
+  schoolhouse. The closing scene recolours the same schoolhouse for night.
+- `components/hero/kids.tsx` — the children and the kneeling teacher: one
+  shared head, a body per pose.
+- `components/ui/Photo.tsx` — where a photograph is missing, the fallback is a
+  small scene built from the pieces above (painting, friends, story, exploring,
+  play, a stage, lunch). Pass `scene` to choose one.
+
 ### Two SVG gotchas worth knowing
 
 1. **A CSS transform replaces an SVG `transform` attribute — it does not compose

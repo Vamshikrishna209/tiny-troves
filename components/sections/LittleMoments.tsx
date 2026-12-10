@@ -1,6 +1,7 @@
 "use client";
 
-import Photo from "@/components/ui/Photo";
+import Photo, { type Scene } from "@/components/ui/Photo";
+import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import { littleMoments } from "@/lib/content";
 
@@ -9,18 +10,19 @@ import { littleMoments } from "@/lib/content";
  * Deliberately the quietest section in the design — it earns its weight by
  * sitting between two dense ones.
  */
+/** Which little scene stands in for each "first" until the school's own photo is supplied. */
+const SCENES: Scene[] = ["paint", "friends", "story", "stage", "explore", "play"];
+
 export default function LittleMoments() {
   return (
     <section className="relative overflow-hidden bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-[40rem] text-center">
-          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
-            Little moments
-          </p>
+          <Eyebrow tone="lilac" className="mx-auto mb-4">Little moments</Eyebrow>
           <h2 className="text-title text-ink">
             The firsts nobody
             <br />
-            <span className=" text-lilac-deep">puts on a report card.</span>
+            <span className="italic text-lilac-deep">puts on a report card.</span>
           </h2>
         </Reveal>
 
@@ -34,20 +36,24 @@ export default function LittleMoments() {
                     flip ? "lg:[&>*:first-child]:order-2" : ""
                   }`}
                 >
-                  <figure className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-sand lift-lg sm:aspect-[16/10]">
+                  <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-sky-50 lift-lg sm:aspect-[16/10]">
                     <Photo
                       src={`/gallery/moment-0${i + 1}.jpg`}
                       alt={m.first}
                       seed={i + 2}
+                      scene={SCENES[i % SCENES.length]}
                       sizes="(max-width: 1024px) 92vw, 56vw"
                     />
                   </figure>
 
                   <div className={flip ? "lg:pr-6" : "lg:pl-6"}>
-                    <span className="font-display text-[0.85rem] tabular-nums text-ink-mute">
-                      {String(i + 1).padStart(2, "0")}
+                    <span
+                      className="grid h-9 w-9 place-items-center rounded-full font-display text-[0.95rem] text-ink"
+                      style={{ background: `var(--color-${["coral", "yolk", "sky", "lilac", "sage"][i % 5]})` }}
+                    >
+                      {i + 1}
                     </span>
-                    <h3 className="mt-2 font-display text-[clamp(1.8rem,1.2rem+2vw,2.75rem)] leading-none text-ink">
+                    <h3 className="mt-4 font-display text-[clamp(1.8rem,1.2rem+2vw,2.75rem)] leading-none text-ink">
                       {m.first}
                     </h3>
                     <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-relaxed text-ink-soft">

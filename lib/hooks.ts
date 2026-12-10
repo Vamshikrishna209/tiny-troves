@@ -227,3 +227,23 @@ export function stepFrom(progress: number, count: number, lead = 0.08) {
   const p = (progress - lead) / (1 - lead * 2);
   return Math.max(0, Math.min(count - 1, Math.floor(p * count)));
 }
+
+/**
+ * Maps section progress (0..1) onto a journey through `count` stops that
+ * rests at each one: the value sits on a whole number for `rest` of the scroll
+ * (standing at that stop), then eases to the next. Used where something walks
+ * or draws from stop to stop, so each stop gets a still moment and the change
+ * happens on arrival rather than somewhere in between.
+ *
+ * Returns 0 at the first stop … count - 1 at the last.
+ */
+export function restAndGo(progress: number, count: number, rest: number) {
+  const p = Math.max(0, Math.min(1, progress));
+  const walk = (1 - rest * count) / (count - 1);
+  const leg = rest + walk;
+  const k = Math.min(count - 1, Math.floor(p / leg));
+  const into = p - k * leg;
+  if (k === count - 1 || into <= rest) return k;       // standing at stop k
+  const t = Math.min(1, (into - rest) / walk);
+  return k + t * t * (3 - 2 * t);                      // setting off and arriving gently
+}

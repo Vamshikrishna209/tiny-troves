@@ -19,7 +19,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const description =
-  "Tiny Troves is a preschool in Anekal, Bengaluru for children aged 1.5 to 6 — " +
+  `Tiny Troves is a preschool at ${school.area}, Bengaluru for children aged 1.5 to 6 — ` +
   "a second home where curiosity leads the day. Playgroup, Nursery, Jr. KG and Sr. KG " +
   "programs, small classes and an open-door policy. Book a visit.";
 
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   },
   description,
   keywords: [
-    "preschool Anekal", "playschool Marasur", "preschool Naganayakanahalli",
-    "kindergarten Bengaluru", "Tiny Troves Preschool", "daycare Anekal",
+    "preschool Chandapura", "preschool Marsur Gate", "playschool Marasur", "preschool Naganayakanahalli",
+    "kindergarten Bengaluru", "Tiny Troves Preschool", "daycare Chandapura",
   ],
   openGraph: {
     type: "website",

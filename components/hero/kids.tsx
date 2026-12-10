@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
  * touches the ground or the swing seat, so the scene only has to place it.
  */
 
-type Cut = "curly" | "bob" | "short" | "buns" | "pigtails";
+type Cut = "curly" | "bob" | "short" | "buns" | "pigtails" | "bun";
 
 type Look = {
   skin: string;
@@ -33,6 +33,7 @@ function Head({ x, y, skin, hair, cut, joy = false, turn = 0 }: Look & { x: numb
           <ellipse cx="29" cy="-1" rx="9" ry="13" fill={hair} />
         </>
       )}
+      {cut === "bun" && <circle cx="-15" cy="-22" r="12" fill={hair} />}
       {cut === "buns" && (
         <>
           <circle cx="-15" cy="-25" r="10.5" fill={hair} />
@@ -152,6 +153,58 @@ export function SwingKid({ top, ...look }: Look & { top: string }) {
       <path d="M-10-26L-22-50M10-26L22-50" stroke={look.skin} strokeWidth="7" strokeLinecap="round" />
       <g transform="translate(0 -50) scale(0.86)">
         <Head x={0} y={0} {...look} />
+      </g>
+    </>
+  );
+}
+
+/**
+ * Walking to the right. `stride` is how far the legs are swung, in degrees
+ * either way, so the caller can tie the walk to real movement instead of
+ * looping it. `pack` adds a school bag.
+ */
+export function WalkingKid({ top, bottom, stride = 0, pack = false, ...look }: Outfit & { stride?: number; pack?: boolean }) {
+  const leg = (deg: number) => (
+    <g transform={`rotate(${deg.toFixed(1)} 0 -32)`}>
+      <rect x="-5.5" y="-34" width="11" height="32" rx="5.5" fill={look.skin} />
+      <ellipse cx="3" cy="-2" rx="9" ry="5.5" {...SHOE} />
+    </g>
+  );
+  const arm = (deg: number) => (
+    <g transform={`rotate(${deg.toFixed(1)} 0 -60)`}>
+      <rect x="-4.5" y="-62" width="9" height="27" rx="4.5" fill={look.skin} />
+    </g>
+  );
+  return (
+    <>
+      {arm(stride * 0.9)}
+      {leg(-stride)}
+      {pack && <rect x="-25" y="-66" width="15" height="28" rx="7" fill="var(--color-coral-deep)" />}
+      {leg(stride)}
+      <rect x="-14" y="-44" width="28" height="18" rx="9" fill={bottom} />
+      <rect x="-15" y="-70" width="30" height="36" rx="13" fill={top} />
+      {arm(-stride * 0.9)}
+      <Head x={2} y={-90} turn={3} {...look} />
+    </>
+  );
+}
+
+/**
+ * A grown-up kneeling down to a child's height, facing right, one hand
+ * offered. Deliberately the same construction as the children, only longer in
+ * the body, so teachers and pupils read as one family of figures.
+ */
+export function KneelingAdult({ top, bottom, ...look }: Outfit) {
+  return (
+    <>
+      <rect x="-54" y="-15" width="60" height="15" rx="7.5" fill={bottom} />
+      <ellipse cx="-56" cy="-8" rx="10" ry="8" {...SHOE} />
+      <rect x="-26" y="-43" width="52" height="31" rx="15" fill={bottom} />
+      <rect x="-18" y="-100" width="37" height="64" rx="16" fill={top} />
+      <path d="M13-80q24 6 36 25" stroke={top} strokeWidth="11.5" strokeLinecap="round" fill="none" />
+      <circle cx="51" cy="-53" r="6.5" fill={look.skin} />
+      <g transform="translate(4 -123) scale(1.08)">
+        <Head x={0} y={0} turn={3} {...look} />
       </g>
     </>
   );

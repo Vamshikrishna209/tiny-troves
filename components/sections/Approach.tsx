@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Glyph } from "@/components/art/Icons";
 import { useInView } from "@/lib/hooks";
 import { approach } from "@/lib/content";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 const ICONS = ["heart", "ball", "leaf", "brush", "puzzle"];
 // Same tone per idea as the Welcome section: Care · Play · Explore · Create · Connect.
@@ -41,15 +42,16 @@ export default function Approach() {
     <section id="approach" ref={ref} className="relative overflow-hidden py-24 sm:py-32">
       <div
         className="absolute inset-0 -z-10 transition-colors duration-[900ms]"
-        style={{ background: `radial-gradient(90% 70% at 50% 40%, var(--color-cream) 0%, var(--color-paper) 100%)` }}
+        style={{ background: "linear-gradient(180deg, var(--color-cream) 0%, var(--color-sky-50) 100%)" }}
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-[46rem] text-center">
-          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
-            Our approach
-          </p>
-          <h2 className="text-title text-ink">How children learn here</h2>
+          <Eyebrow tone="sage" className="mx-auto mb-4">Our approach</Eyebrow>
+          <h2 className="text-title text-ink">
+            How children{" "}
+            <span className="italic transition-colors duration-700" style={{ color: DEEP[active] }}>learn here</span>
+          </h2>
           <p className="text-lede mx-auto mt-5 max-w-[52ch] text-ink-soft">
             At Tiny Troves, children feel cared for, learn through joyful play and
             grow at their own pace. We nurture curiosity, confidence and the unique
@@ -74,9 +76,9 @@ export default function Approach() {
                     <line
                       key={`${i}-${j}`}
                       x1={A.x} y1={A.y} x2={B.x} y2={B.y}
-                      stroke={on ? HUES[active] : "var(--color-hairline)"}
-                      strokeWidth={on ? 2 : 1.2}
-                      opacity={on ? 0.5 : 0.4}
+                      stroke={on ? HUES[active] : "#fff"}
+                      strokeWidth={on ? 3 : 2}
+                      opacity={on ? 0.9 : 0.9}
                       style={{ transition: "stroke 600ms ease, opacity 600ms ease, stroke-width 600ms ease" }}
                     />
                   );
@@ -150,15 +152,16 @@ export default function Approach() {
                 <li key={a.key}>
                   <button
                     onClick={() => { setHeld(true); setActive(i); }}
-                    className="group flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-white/70"
+                    className="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-[background-color,box-shadow] duration-300 hover:bg-white/80"
+                    style={i === active ? { background: "#fff", boxShadow: "0 2px 6px -2px rgba(120,92,52,0.14), 0 8px 20px -10px rgba(120,92,52,0.18)" } : undefined}
                   >
                     <span
                       className="h-1.5 rounded-full transition-[width,background-color] duration-500"
-                      style={{ width: i === active ? 28 : 12, background: i === active ? HUES[i] : "var(--color-hairline)" }}
+                      style={{ width: i === active ? 28 : 12, background: HUES[i] }}
                     />
                     <span
                       className="text-[0.92rem] font-medium transition-colors"
-                      style={{ color: i === active ? "var(--color-ink)" : "var(--color-ink-mute)" }}
+                      style={{ color: i === active ? "var(--color-ink)" : "var(--color-ink-soft)" }}
                     >
                       {a.line}
                     </span>

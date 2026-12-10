@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { registerNavSurface, unregisterNavSurface } from "@/lib/navSurface";
 import { useAmbient } from "@/lib/hooks";
 import { nav, programs, school } from "@/lib/content";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 const mapsQuery = encodeURIComponent(
   `${school.legalName}, ${school.address.lines.join(", ")}, ${school.address.pin}`
@@ -40,11 +41,9 @@ export default function Footer() {
         {/* ------------------------------------------------------ contact */}
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-[#E9E2D2]/65">
-              Contact
-            </p>
+            <Eyebrow tone="yolk" dark>Contact</Eyebrow>
             <h2 className="font-display text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] leading-none">
-              Come and find us.
+              Come and <span className="italic text-yolk">find us.</span>
             </h2>
 
             <address className="mt-7 not-italic">

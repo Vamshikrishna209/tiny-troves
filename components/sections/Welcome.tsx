@@ -1,6 +1,8 @@
 "use client";
 
 import { Glyph } from "@/components/art/Icons";
+import { Cloud, Flower, Schoolhouse, Tree } from "@/components/art/Scenery";
+import Eyebrow from "@/components/ui/Eyebrow";
 import { useEffect, useState } from "react";
 import { useSectionProgress, stepFrom } from "@/lib/hooks";
 import { philosophy } from "@/lib/content";
@@ -35,13 +37,11 @@ export default function Welcome() {
         <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16">
           {/* ------------------------------------------------------ copy */}
           <div className="order-2 lg:order-1">
-            <p className="mb-4 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
-              Welcome to Tiny Troves
-            </p>
+            <Eyebrow>Welcome to Tiny Troves</Eyebrow>
             <h2 className="text-title text-ink">
               A second home for
               <br />
-              <span className=" text-coral-deep">little explorers.</span>
+              <span className="italic text-coral-deep">little explorers.</span>
             </h2>
             <p className="text-lede mt-5 max-w-[48ch] text-ink-soft">
               More than a play school. A place where the day is built around what a
@@ -82,11 +82,11 @@ export default function Welcome() {
                   <button
                     type="button"
                     onClick={() => setPicked(i)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-colors duration-200"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border bg-white/80 px-3.5 py-1.5 font-display text-[0.9rem] transition-colors duration-200"
                     style={{
                       borderColor: i === active ? TONE[p.tone].ring : "var(--color-hairline)",
-                      background: i === active ? TONE[p.tone].ring : "transparent",
-                      color: i === active ? "#fff" : "var(--color-ink-mute)",
+                      background: i === active ? TONE[p.tone].ring : undefined,
+                      color: i === active ? "var(--color-ink)" : "var(--color-ink-soft)",
                     }}
                     aria-current={i === active ? "step" : undefined}
                   >
@@ -112,44 +112,30 @@ export default function Welcome() {
                   <clipPath id="welcomeWindow">
                     <circle cx="100" cy="100" r="66" />
                   </clipPath>
+                  <linearGradient id="welcomeSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#B5E3FB" />
+                    <stop offset="0.6" stopColor="#E9F6FE" />
+                  </linearGradient>
                 </defs>
 
-                <circle cx="100" cy="100" r="66" fill="#fff" />
-
+                {/* the same morning as the hero, seen through a round window */}
                 <g clipPath="url(#welcomeWindow)">
-                  {/* sky + ground, both safely clipped to the circle */}
-                  <rect x="34" y="34" width="132" height="132" fill="var(--color-sky-50)" />
-                  <path d="M34 122q34-10 66-2t66-6v52H34Z" fill="var(--color-sage)" opacity="0.6" />
-                  <path d="M34 140q32-8 66-1t66-5v32H34Z" fill="var(--color-sage)" opacity="0.9" />
-
-                  {/* a tree, so the scene has depth */}
-                  <g transform="translate(150 138)">
-                    <path d="M-2.5 0v-20h5V0Z" fill="#A9805A" />
-                    <g className="animate-sway" style={{ transformOrigin: "0px -18px" }}>
-                      <circle cx="0" cy="-27" r="13" fill="var(--color-sage)" />
-                      <circle cx="-8" cy="-20" r="9" fill="#76C95F" />
-                    </g>
-                  </g>
-
-                  {/* the school itself */}
-                  <g transform="translate(94 140)">
-                    <rect x="-38" y="-44" width="76" height="46" rx="7" fill="var(--color-paper)" stroke="var(--color-hairline)" strokeWidth="1.6" />
-                    <path d="M-46-44 0-72l46 28Z" fill="var(--color-coral)" />
-                    <rect x="-27" y="-33" width="17" height="17" rx="4" fill="var(--color-yolk)" />
-                    <rect x="10" y="-33" width="17" height="17" rx="4" fill="var(--color-yolk)" />
-                    <path d="M-9 2v-16a9 9 0 0 1 18 0V2Z" fill="var(--color-sky)" />
-                    <circle cx="5.5" cy="-5" r="1.5" fill="var(--color-yolk-deep)" />
-                    {/* flag */}
-                    <path d="M0-72v-9" stroke="#A9805A" strokeWidth="1.8" strokeLinecap="round" />
-                    <path d="M1-80q9 2 0 6Z" fill="var(--color-yolk)" className="animate-sway" style={{ transformOrigin: "1px -77px" }} />
-                  </g>
-
-                  {/* a cloud drifting through the window */}
+                  <rect x="34" y="34" width="132" height="132" fill="url(#welcomeSky)" />
+                  <circle cx="142" cy="62" r="17" fill="#FFE38A" opacity="0.5" />
+                  <circle cx="142" cy="62" r="9" fill="#FFDE8A" />
                   <g style={{ animation: "drift-x 40s linear infinite" }}>
-                    <g transform="translate(20 62) scale(0.42)">
-                      <path d="M0 26c-11 0-20-8-20-18S-11-10 0-10c3-11 13-19 25-19 13 0 24 9 26 21 12 1 21 10 21 21 0 12-10 21-22 21H0Z" fill="#fff" opacity="0.95" />
-                    </g>
+                    <Cloud x={20} y={64} s={0.4} />
                   </g>
+
+                  <path d="M34 120q34-12 66-3t66-7v56H34Z" fill="#D9F3C5" />
+                  <Tree x={150} y={133} s={0.3} delay={0.4} />
+                  <Tree x={48} y={130} s={0.24} hue="#93D67C" delay={1.1} />
+                  <path d="M34 134q32-8 66-1t66-5v38H34Z" fill="#B3E697" />
+                  <Schoolhouse x={96} y={142} s={0.235} />
+                  <path d="M34 150q32-6 66-1t66-4v21H34Z" fill="#9FDD82" />
+                  <path d="M89 142c-1 8 9 10 5 24h18c-4-10 4-16 3-24Z" fill="#FBEBCB" />
+                  <Flower x={60} y={163} kind="daisy" delay={0} s={0.28} />
+                  <Flower x={138} y={162} kind="buttercup" delay={0.6} s={0.28} />
                 </g>
 
                 {/* window rim */}

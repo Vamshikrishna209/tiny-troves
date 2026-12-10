@@ -15,6 +15,8 @@ export const school = {
   legalName: "Tiny Troves Preschool",
   tagline: "Where Care Meets Joyful Learning. Every Child Shines.",
   ages: "1.5 to 6 years",
+  /** Where the school is, in the words local parents use. Shown in the hero and in search results. */
+  area: "Marsur Gate, Chandapura",
   email: "tinytrovespreschool@gmail.com",
   phones: ["+91 89714 98214", "+91 91088 76006"],
   whatsapp: "919108876006",

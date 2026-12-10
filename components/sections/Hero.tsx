@@ -84,9 +84,14 @@ export default function Hero() {
                 text, so the toys underneath stay reachable. */}
             <div className="pointer-events-none relative z-[2] mx-auto flex min-h-[max(100svh,46rem)] max-w-7xl flex-col justify-start px-5 pb-32 pt-24 sm:min-h-[100svh] sm:justify-center sm:px-8 sm:pb-32 sm:pt-24">
               <div className="max-w-[min(100%,44rem)] [&>*]:pointer-events-auto">
-                <p className="mb-4 flex w-fit items-center gap-2.5 whitespace-nowrap rounded-full bg-white/85 py-1.5 pl-3 pr-3.5 text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-ink-soft ring-1 ring-hairline sm:pl-3.5 sm:pr-4 sm:text-[0.78rem] sm:tracking-[0.14em]">
+                {/* One line from tablets up; on phones the place drops to its own line. */}
+                <p className="mb-3 flex w-fit items-center gap-2.5 whitespace-nowrap rounded-2xl bg-white/85 py-1.5 pl-3 pr-3.5 text-[0.62rem] font-semibold uppercase leading-[1.5] tracking-[0.08em] text-ink-soft ring-1 ring-hairline sm:mb-4 sm:rounded-full sm:pl-3.5 sm:pr-4 sm:text-[0.78rem] sm:tracking-[0.14em]">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-coral" aria-hidden="true" />
-                  Preschool · Ages {school.ages} · Anekal
+                  <span>
+                    Preschool · Ages {school.ages}
+                    <span className="max-sm:hidden"> · </span>
+                    <span className="max-sm:block">{school.area}</span>
+                  </span>
                 </p>
 
                 <h1 className="text-hero w-fit text-ink" aria-label="Where little hearts feel cared for and every child shines.">

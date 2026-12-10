@@ -3,6 +3,9 @@
 import { useSectionProgress } from "@/lib/hooks";
 import { frame, mixHex } from "@/lib/color";
 import { daySteps } from "@/lib/content";
+import { Bush, Flower, Schoolhouse, Tree } from "@/components/art/Scenery";
+import { KneelingKid, ReadingKid, SittingKid } from "@/components/hero/kids";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function ADay() {
   const [ref, progress] = useSectionProgress<HTMLDivElement>();
@@ -42,30 +45,35 @@ export default function ADay() {
 
         {/* --------------------------------------------- landscape base */}
         <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[52%] w-full" aria-hidden="true">
-          <path d="M0 190q300-70 720-16t720-34V420H0Z" fill="var(--color-sage)" opacity="0.5" />
-          <path d="M0 250q340-58 720-6t720-28V420H0Z" fill="var(--color-sage)" opacity="0.8" />
-          <g transform="translate(720 262)">
-            <rect x="-96" y="-52" width="192" height="112" rx="14" fill="var(--color-paper)" opacity="0.96" />
-            <path d="M-112-52 0-118l112 66Z" fill="var(--color-coral-deep)" opacity="0.9" />
-            {[-62, 26].map((x) => (
-              <rect key={x} x={x} y="-28" width="38" height="38" rx="8"
-                fill="var(--color-yolk)"
-                style={{ opacity: 0.35 + sun * 0.65, transition: "opacity 200ms linear" }} />
-            ))}
-            <path d="M-19 60V16a19 19 0 0 1 38 0v44Z" fill="var(--color-sky-deep)" opacity="0.85" />
+          <path d="M0 190q300-70 720-16t720-34V420H0Z" fill="#D9F3C5" />
+          <Tree x={56} y={264} s={0.9} delay={0.3} />
+          <Tree x={1180} y={250} s={0.95} hue="#93D67C" delay={1.1} />
+          <Tree x={1372} y={262} s={0.7} delay={0.7} />
+          <path d="M0 250q340-58 720-6t720-28V420H0Z" fill="#C5ECAA" />
+
+          {/* the school, with windows that brighten as the day goes on */}
+          <Schoolhouse x={720} y={326} s={0.66} glow={0.45 + sun * 0.55} />
+          <Bush x={588} y={330} s={0.7} />
+          <Bush x={852} y={330} s={0.7} />
+          <Tree x={452} y={338} s={1.25} delay={0.9} />
+          <Tree x={1010} y={342} s={1.1} hue="#93D67C" delay={1.6} />
+
+          <path d="M0 330q360-40 720 0t720-8V420H0Z" fill="#9FDD82" />
+          <path d="M698 328c-6 26 44 34 26 92h104c-18-40 34-58-76-92Z" fill="#FBEBCB" />
+
+          {/* the day going on around it */}
+          <g transform="translate(560 404) scale(0.74)"><SittingKid skin="#F3C9A5" hair="#7A4A2C" cut="bob" top="var(--color-lilac)" bottom="var(--color-lilac)" joy /></g>
+          <g transform="translate(612 404) scale(0.74)">
+            <rect x="-24" y="-22" width="22" height="22" rx="5.5" fill="var(--color-coral)" />
+            <rect x="0" y="-22" width="22" height="22" rx="5.5" fill="var(--color-yolk)" />
+            <rect x="-12" y="-44" width="22" height="22" rx="5.5" fill="var(--color-sky)" />
           </g>
-          {/* trees either side, so the school isn't stranded in open field */}
-          {[[430, 330, 0.85], [1010, 336, 0.72], [230, 342, 0.55]].map(([x, y, sc], k) => (
-            <g key={k} transform={`translate(${x} ${y}) scale(${sc})`}>
-              <path d="M-6 0v-48h12V0Z" fill="#A9805A" opacity="0.9" />
-              <g className="animate-sway" style={{ transformOrigin: "0px -44px", animationDelay: `${k * 0.7}s` }}>
-                <circle cx="0" cy="-68" r="34" fill="#7CCB66" />
-                <circle cx="-24" cy="-50" r="23" fill="#76C95F" />
-                <circle cx="24" cy="-52" r="21" fill="#86D46E" />
-              </g>
-            </g>
-          ))}
-          <path d="M0 330q360-40 720 0t720-8V420H0Z" fill="#7CCB66" />
+          <g transform="translate(940 406) scale(0.74)"><ReadingKid skin="#A8683F" hair="#2E2320" cut="buns" top="#FF8DB4" bottom="#F2639B" joy /></g>
+          <g transform="translate(1100 408) scale(0.74)"><KneelingKid skin="#B97A4E" hair="#3A2A22" cut="curly" top="var(--color-yolk)" bottom="#4C8EDB" /></g>
+
+          <Flower x={330} y={412} kind="daisy" delay={0} s={0.8} />
+          <Flower x={1240} y={414} kind="buttercup" delay={0.8} s={0.8} />
+          <Flower x={846} y={416} kind="daisy" delay={1.4} s={0.7} />
         </svg>
 
         {/* evening stars fade in on the last step */}
@@ -79,11 +87,9 @@ export default function ADay() {
         {/* ------------------------------------------------------ copy */}
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-5 sm:px-8">
           {/* Section label doubles as the h2 so the outline never skips a level. */}
-          <h2 className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-soft">
-            A day at Tiny Troves
-          </h2>
+          <Eyebrow as="h2" tone="yolk">A day at Tiny Troves</Eyebrow>
 
-          <div className="max-w-[34rem] rounded-[2rem] border border-white/60 bg-cream/95 p-6 lift-lg sm:p-8">
+          <div className="max-w-[34rem] rounded-[1.75rem] bg-white p-6 lift-lg sm:p-8">
             <div key={active} style={{ animation: "day-in 620ms var(--ease-soft) both" }}>
               <p className="font-display text-[0.95rem] font-medium tracking-[0.01em] text-coral-deep">
                 {daySteps[active].kicker}
@@ -99,14 +105,15 @@ export default function ADay() {
           </div>
 
           {/* timeline rail */}
-          <ol className="mt-7 flex max-w-[34rem] items-center gap-1.5" aria-label="Daily schedule">
+          {/* on its own white strip, so the times stay readable over the picture */}
+          <ol className="mt-4 flex max-w-[34rem] items-start gap-1.5 rounded-2xl bg-white/90 px-4 pb-2.5 pt-3.5 lift-sm sm:mt-5" aria-label="Daily schedule">
             {daySteps.map((s, k) => (
               <li key={s.time} className="group flex-1">
                 <span
                   className="block h-1.5 w-full rounded-full transition-colors duration-500"
-                  style={{ background: k <= active ? "var(--color-coral)" : "rgba(255,255,255,0.6)" }}
+                  style={{ background: k <= active ? "var(--color-coral)" : "var(--color-hairline)" }}
                 />
-                <span className="mt-2 block text-[0.75rem] font-medium tracking-[0.01em] text-ink-soft opacity-80 sm:text-[0.8rem]">
+                <span className="mt-2 block font-display text-[0.78rem] text-ink-soft sm:text-[0.85rem]">
                   {s.short}
                 </span>
               </li>

@@ -3,31 +3,37 @@
 import { useState } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { faqs } from "@/lib/content";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function Faq() {
   // First question opens by default so the section never reads as a wall of bars.
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-cream py-24 sm:py-32">
+    <section id="faq" className="relative overflow-hidden py-24 sm:py-32" style={{ background: "linear-gradient(180deg, var(--color-yolk-50) 0%, var(--color-cream) 40%)" }}>
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <Reveal className="max-w-[38rem]">
-          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
-            Questions
-          </p>
+          <Eyebrow tone="sage">Questions</Eyebrow>
           <h2 className="text-title text-ink">
             Everything parents
             <br />
-            <span className=" text-sage-deep">ask us first.</span>
+            <span className="italic text-sage-deep">ask us first.</span>
           </h2>
         </Reveal>
 
-        <ul className="mt-12">
+        <ul className="mt-12 space-y-3">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
               <Reveal key={f.q} as="li" delay={Math.min(i, 6) * 45}>
-                <div className="border-t border-hairline last:border-b">
+                <div
+                  className="rounded-[1.4rem] bg-white px-5 transition-shadow duration-300 sm:px-6"
+                  style={{
+                    boxShadow: isOpen
+                      ? "0 4px 12px -4px rgba(120,92,52,0.16), 0 18px 40px -18px rgba(120,92,52,0.26)"
+                      : "0 2px 6px -2px rgba(120,92,52,0.14), 0 8px 20px -10px rgba(120,92,52,0.18)",
+                  }}
+                >
                   <h3>
                     <button
                       onClick={() => setOpen(isOpen ? null : i)}
@@ -38,7 +44,7 @@ export default function Faq() {
                       <span
                         className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-300"
                         style={{
-                          background: isOpen ? "var(--color-coral)" : "var(--color-sand)",
+                          background: isOpen ? "var(--color-coral)" : "var(--color-yolk-50)",
                           color: isOpen ? "#fff" : "var(--color-ink-soft)",
                           transform: `rotate(${isOpen ? 135 : 0}deg)`,
                         }}

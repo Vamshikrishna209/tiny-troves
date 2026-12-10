@@ -7,6 +7,7 @@ import {
   Ball, Blocks, Book, Canopy, Door, Friend, RainCloud, Rainbow, Sun, Swing,
 } from "./toys";
 import { KneelingKid, ReadingKid, SittingKid, SwingKid } from "./kids";
+import { BARK, Bush, Flower, Tree } from "@/components/art/Scenery";
 
 /**
  * The hero world.
@@ -66,61 +67,7 @@ function Bird({ x, y, s, dur, delay }: { x: number; y: number; s: number; dur: n
   );
 }
 
-function Tree({ x, y, s, hue = "var(--color-sage)", delay = 0 }: { x: number; y: number; s: number; hue?: string; delay?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-4 0v-52h8V0Z" fill={BARK} />
-      <g style={{ animation: `sway 7s ease-in-out ${delay}s infinite`, transformOrigin: "0px -50px" }}>
-        <circle cx="0" cy="-72" r="34" fill={hue} />
-        <circle cx="-26" cy="-56" r="25" fill={hue} />
-        <circle cx="26" cy="-58" r="23" fill={hue} />
-        <circle cx="-9" cy="-88" r="21" fill="#A9E58F" />
-        <circle cx="14" cy="-80" r="14" fill="#fff" opacity="0.18" />
-      </g>
-    </g>
-  );
-}
-
-/** A round hedge with a few flowers in it. */
-function Bush({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <circle cx="-40" cy="-20" r="27" fill="#69C356" />
-      <circle cx="42" cy="-18" r="27" fill="#69C356" />
-      <circle cx="0" cy="-30" r="36" fill="#77CE62" />
-      <path d="M-66 0q0-22 26-22h82q26 0 26 22Z" fill="#69C356" />
-      <circle cx="-14" cy="-44" r="14" fill="#93DC7C" opacity="0.7" />
-      {[[-34, -30], [10, -48], [40, -24], [-4, -16]].map(([fx, fy]) => (
-        <g key={fx} transform={`translate(${fx} ${fy})`}>
-          <circle r="6.5" fill="var(--color-yolk)" />
-          <circle r="2.6" fill="#fff" />
-        </g>
-      ))}
-    </g>
-  );
-}
-
-/** Daisy (white) or buttercup (yellow) on a short stem. */
-function Flower({ x, y, kind, delay }: { x: number; y: number; kind: "daisy" | "buttercup"; delay: number }) {
-  const petal = kind === "daisy" ? "#fff" : "var(--color-yolk)";
-  const heart = kind === "daisy" ? "var(--color-yolk)" : "var(--color-yolk-deep)";
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <g className="animate-sway" style={{ animationDelay: `${delay}s` }}>
-        <path d="M0 0v-32" stroke="var(--color-sage-deep)" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M0-12q-12-2-14-12q12 0 14 12ZM0-8q12-2 14-12q-12 0-14 12Z" fill="#69C356" />
-        {[0, 60, 120, 180, 240, 300].map((a) => (
-          <ellipse key={a} cx="0" cy="-42" rx="5.5" ry="9.5" fill={petal} transform={`rotate(${a} 0 -33)`} />
-        ))}
-        <circle cx="0" cy="-33" r="5.5" fill={heart} />
-      </g>
-    </g>
-  );
-}
-
 /* ------------------------------------------------------------------ scene */
-
-const BARK = "#A8703F";
 
 function HeroScene({ onAvailable }: { onAvailable: (ids: TroveId[]) => void }) {
   const ambientRef = useAmbient<HTMLDivElement>();

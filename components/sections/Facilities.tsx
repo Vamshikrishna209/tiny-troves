@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Photo from "@/components/ui/Photo";
+import Photo, { type Scene } from "@/components/ui/Photo";
+import Eyebrow from "@/components/ui/Eyebrow";
+import { Bush, Flower, Tree } from "@/components/art/Scenery";
 import Reveal from "@/components/ui/Reveal";
 import { Glyph } from "@/components/art/Icons";
 import { facilities } from "@/lib/content";
@@ -22,6 +24,11 @@ const DEEP = [
   "var(--color-yolk-deep)",
 ];
 
+/** Which little scene stands in for each space until the school's own photo is supplied. */
+const SCENES: Record<string, Scene> = {
+  learning: "story", creative: "paint", outdoor: "play", meals: "table", care: "friends",
+};
+
 /** A plan of the school as a child might draw it — five places, one centre. */
 export default function Facilities() {
   const [active, setActive] = useState(4); // start at the heart of the school
@@ -31,18 +38,16 @@ export default function Facilities() {
     <section className="relative overflow-hidden py-24 sm:py-32">
       <div
         className="absolute inset-0 -z-10"
-        style={{ background: "linear-gradient(180deg, var(--color-cream) 0%, var(--color-paper) 100%)" }}
+        style={{ background: "linear-gradient(180deg, var(--color-cream) 0%, var(--color-sky-50) 100%)" }}
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-[42rem] text-center">
-          <p className="mb-3 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
-            Facilities
-          </p>
+          <Eyebrow tone="sky" className="mx-auto mb-4">Facilities</Eyebrow>
           <h2 className="text-title text-ink">
             A small school,
             <br />
-            <span className=" text-sky-deep">laid out simply.</span>
+            <span className="italic text-sky-deep">laid out simply.</span>
           </h2>
           <p className="text-lede mx-auto mt-5 max-w-[46ch] text-ink-soft">
             Tap a space to see it. Everything is on one level, within sight of an
@@ -56,7 +61,8 @@ export default function Facilities() {
             <div className="relative mx-auto aspect-[4/3] w-full max-w-[640px]">
               <svg viewBox="0 0 400 300" className="absolute inset-0 h-full w-full" aria-hidden="true">
                 {/* plot */}
-                <rect x="14" y="14" width="372" height="272" rx="28" fill="var(--color-sage-50)" stroke="var(--color-hairline)" strokeWidth="2.5" strokeDasharray="7 7" />
+                <rect x="14" y="14" width="372" height="272" rx="28" fill="#C5ECAA" />
+                <path d="M14 196q96-26 186-8t186-20v90a28 28 0 0 1-28 28H42a28 28 0 0 1-28-28Z" fill="#B3E697" />
 
                 {/* paths from centre */}
                 {facilities.slice(0, 4).map((f, i) => (
@@ -65,22 +71,22 @@ export default function Facilities() {
                     x1="200" y1="150"
                     x2={(f.pos.x / 100) * 400}
                     y2={(f.pos.y / 100) * 300}
-                    stroke={active === i ? HUES[i] : "var(--color-sand)"}
-                    strokeWidth={active === i ? 7 : 5}
+                    stroke={active === i ? HUES[i] : "#FBEBCB"}
+                    strokeWidth={active === i ? 12 : 10}
                     strokeLinecap="round"
                     style={{ transition: "stroke 500ms ease, stroke-width 500ms ease" }}
                   />
                 ))}
 
                 {/* scattered greenery so the plan feels like a place */}
-                {[[52, 62], [348, 66], [58, 240], [344, 236], [120, 40]].map(([x, y], k) => (
-                  <g key={k} transform={`translate(${x} ${y})`}>
-                    <g className="animate-sway" style={{ animationDelay: `${k * 0.6}s` }}>
-                      <path d="M0 0v-13" stroke="var(--color-sage-deep)" strokeWidth="2.4" strokeLinecap="round" />
-                      <circle cx="0" cy="-18" r="9" fill="var(--color-sage)" opacity="0.75" />
-                    </g>
-                  </g>
-                ))}
+                <Tree x={50} y={86} s={0.34} delay={0.2} />
+                <Tree x={350} y={90} s={0.36} hue="#93D67C" delay={0.9} />
+                <Tree x={118} y={62} s={0.26} delay={1.4} />
+                <Bush x={50} y={262} s={0.34} />
+                <Bush x={352} y={258} s={0.34} />
+                <Flower x={112} y={268} kind="daisy" delay={0} s={0.42} />
+                <Flower x={292} y={270} kind="buttercup" delay={0.6} s={0.42} />
+                <Flower x={306} y={60} kind="daisy" delay={1.1} s={0.36} />
               </svg>
 
               {/* hotspots */}
@@ -97,8 +103,9 @@ export default function Facilities() {
                       left: `${f.pos.x}%`,
                       top: `${f.pos.y}%`,
                       transform: `translate(-50%, -50%) scale(${on ? 1 : 0.92})`,
-                      width: on ? 104 : 86,
-                      height: on ? 104 : 86,
+                      // shrink with the map on phones, so neighbouring tiles never overlap
+                      width: on ? "min(104px, 22vw)" : "min(86px, 18.5vw)",
+                      height: on ? "min(104px, 22vw)" : "min(86px, 18.5vw)",
                       background: on ? HUES[i] : "#fff",
                       color: on ? "#fff" : DEEP[i],
                       boxShadow: on
@@ -110,7 +117,7 @@ export default function Facilities() {
                   >
                     <span className="flex flex-col items-center gap-1 px-1 text-center">
                       {Glyph[ICONS[i]]({ className: on ? "h-7 w-7" : "h-6 w-6" })}
-                      <span className="font-display text-[0.75rem] leading-tight">
+                      <span className="font-display text-[0.68rem] leading-tight sm:text-[0.75rem]">
                         {f.label.split(" ")[0]}
                       </span>
                     </span>
@@ -123,18 +130,19 @@ export default function Facilities() {
           {/* -------------------------------------------------- the detail */}
           <Reveal delay={100}>
             <div className="overflow-hidden rounded-[1.75rem] bg-white lift-md">
-              <figure className="relative aspect-[16/11] bg-sand">
+              <figure className="relative aspect-[16/11] bg-sky-50">
                 <Photo
                   key={cur.id}
                   src={`/gallery/facility-${cur.id}.jpg`}
                   alt={cur.label}
                   seed={active}
+                  scene={SCENES[cur.id]}
                   sizes="(max-width: 1024px) 92vw, 25rem"
                 />
               </figure>
               <div key={cur.id} className="p-6" style={{ animation: "fac-in 520ms var(--ease-soft) both" }}>
                 <span
-                  className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.8125rem] font-medium tracking-[0.01em] text-white"
+                  className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-display text-[0.9rem] text-ink"
                   style={{ background: HUES[active] }}
                 >
                   {Glyph[ICONS[active]]({ className: "h-3.5 w-3.5" })}
@@ -149,11 +157,11 @@ export default function Facilities() {
                 <li key={f.id}>
                   <button
                     onClick={() => setActive(i)}
-                    className="rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-colors duration-200"
+                    className="rounded-full border bg-white/80 px-3.5 py-1.5 font-display text-[0.9rem] transition-colors duration-200"
                     style={{
                       borderColor: i === active ? HUES[i] : "var(--color-hairline)",
-                      background: i === active ? HUES[i] : "transparent",
-                      color: i === active ? "#fff" : "var(--color-ink-mute)",
+                      background: i === active ? HUES[i] : undefined,
+                      color: i === active ? "var(--color-ink)" : "var(--color-ink-soft)",
                     }}
                   >
                     {f.label}

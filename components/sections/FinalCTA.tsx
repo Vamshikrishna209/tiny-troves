@@ -6,6 +6,8 @@ import { useEffect, useRef } from "react";
 import { registerNavSurface, unregisterNavSurface } from "@/lib/navSurface";
 import { useSectionProgress } from "@/lib/hooks";
 import { frame, mixHex } from "@/lib/color";
+import { Schoolhouse } from "@/components/art/Scenery";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 /** Four times of day. The page opened in the morning; it closes under stars. */
 const SKY = [
@@ -83,37 +85,41 @@ export default function FinalCTA() {
 
         {/* ------------------------------------------------- the school */}
         <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[52%] w-full" aria-hidden="true">
-          <path d="M0 210q320-72 720-18t720-40V460H0Z" fill={mixHex("#86D46E", "#2E3C66", night)} opacity="0.42" />
-          <path d="M0 268q340-58 720-8t720-30V460H0Z" fill={mixHex("#8AD473", "#26325A", night)} opacity="0.72" />
+          <path d="M0 210q320-72 720-18t720-40V460H0Z" fill={mixHex("#D9F3C5", "#2E3C66", night)} />
+          <path d="M0 268q340-58 720-8t720-30V460H0Z" fill={mixHex("#C5ECAA", "#26325A", night)} />
 
           {/* trees */}
           {[[150, 316, 1], [1290, 322, 0.9], [340, 330, 0.6]].map(([x, y, s], k) => (
             <g key={k} transform={`translate(${x} ${y}) scale(${s})`}>
-              <path d="M-7 0v-56h14V0Z" fill={mixHex("#A9805A", "#1B2447", night)} />
+              <path d="M-7 0v-56h14V0Z" fill={mixHex("#A8703F", "#1B2447", night)} />
               <g className="animate-sway" style={{ transformOrigin: "0px -50px", animationDelay: `${k * 0.8}s` }}>
-                <circle cx="0" cy="-78" r="40" fill={mixHex("#7CCB66", "#243158", night)} />
+                <circle cx="0" cy="-78" r="40" fill={mixHex("#86D46E", "#243158", night)} />
                 <circle cx="-28" cy="-58" r="27" fill={mixHex("#76C95F", "#26345C", night)} />
-                <circle cx="28" cy="-60" r="25" fill={mixHex("#86D46E", "#2A3963", night)} />
+                <circle cx="28" cy="-60" r="25" fill={mixHex("#A9E58F", "#2A3963", night)} />
               </g>
             </g>
           ))}
 
-          <g transform="translate(720 318)">
-            <rect x="-118" y="-70" width="236" height="132" rx="16" fill={mixHex("#FFF4E0", "#2B3765", night)} />
-            <path d="M-136-70 0-146l136 76Z" fill={mixHex("#EC4F2C", "#1D2750", night)} />
-            {/* windows light up as it gets dark */}
-            {[-82, 38].map((x) => (
-              <rect key={x} x={x} y="-40" width="44" height="44" rx="9"
-                fill={mixHex("#FFC933", "#FFC44D", night)}
-                style={{ opacity: 0.32 + night * 0.68 }} />
-            ))}
-            <path d="M-22 62V14a22 22 0 0 1 44 0v48Z" fill={mixHex("#1590D1", "#F5A300", night)} style={{ opacity: 0.85 + night * 0.15 }} />
-            {/* porch lamp */}
-            <circle cx="0" cy="-2" r="7" fill="#FFE38A" style={{ opacity: night }} />
-            <circle cx="0" cy="-2" r="20" fill="#FFE38A" style={{ opacity: night * 0.24 }} />
-          </g>
+          {/* the same school as the hero; its colours follow the sky into night */}
+          <Schoolhouse
+            x={720} y={382} s={0.6}
+            wall={mixHex("#FFF7E8", "#2B3765", night)}
+            trim={mixHex("#F1DFC2", "#3A4780", night)}
+            roof={mixHex("#F8775A", "#1D2750", night)}
+            eave={mixHex("#FFC4B1", "#2E3C6E", night)}
+            glass={mixHex("#FFC933", "#FFC44D", night)}
+            frame={mixHex("#F2B632", "#E7A93A", night)}
+            door={mixHex("#62C2F2", "#F5A300", night)}
+            doorTrim={mixHex("#1590D1", "#C98200", night)}
+            glow={0.55 + night * 0.45}
+            flag={false}
+          />
+          {/* porch lamp */}
+          <circle cx="720" cy="300" r="6" fill="#FFE38A" style={{ opacity: night }} />
+          <circle cx="720" cy="300" r="18" fill="#FFE38A" style={{ opacity: night * 0.24 }} />
 
-          <path d="M0 386q360-36 720 0t720-10V460H0Z" fill={mixHex("#7CCB66", "#1F2A4E", night)} />
+          <path d="M0 386q360-36 720 0t720-10V460H0Z" fill={mixHex("#9FDD82", "#1F2A4E", night)} />
+          <path d="M696 384c-6 20 38 26 22 76h110c-16-34 30-46-74-76Z" fill={mixHex("#FBEBCB", "#2A3660", night)} />
         </svg>
 
         {/* fireflies, only after dusk */}
@@ -126,17 +132,14 @@ export default function FinalCTA() {
 
         {/* --------------------------------------------------------- copy */}
         <div className="relative mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-5 text-center sm:px-8">
-          <p
-            className="mb-4 text-[0.875rem] font-medium tracking-[0.01em] transition-colors"
-            style={{ color: inkSoft }}
-          >
+          <Eyebrow tone="yolk" dark={night > 0.45} className="mb-5">
             {SKY[Math.round(day * 3)].label}
-          </p>
+          </Eyebrow>
 
           <h2 className="text-title" style={{ color: ink }}>
             Every big journey
             <br />
-            <span>begins with a little step.</span>
+            <span className="italic" style={{ color: mixHex("#EC4F2C", "#FFC933", Math.min(1, night * 1.3)) }}>begins with a little step.</span>
           </h2>
 
           <p className="text-lede mx-auto mt-6 max-w-[40ch]" style={{ color: inkSoft }}>

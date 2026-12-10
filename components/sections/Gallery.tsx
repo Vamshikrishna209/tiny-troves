@@ -3,6 +3,7 @@
 import Photo from "@/components/ui/Photo";
 import { useSectionProgress, useMediaQuery } from "@/lib/hooks";
 import { gallery } from "@/lib/gallery";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 const WIDTH: Record<string, string> = {
   sm: "w-[62vw] sm:w-[27vw] lg:w-[19vw]",
@@ -51,12 +52,10 @@ export default function Gallery() {
         <div className="mx-auto w-full max-w-7xl px-5 pb-6 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-[0.875rem] font-medium tracking-[0.01em] text-ink-mute">
-                Gallery
-              </p>
+              <Eyebrow tone="yolk" className="mb-3">Gallery</Eyebrow>
               <h2 className="font-display text-[clamp(1.9rem,1.2rem+2.4vw,3rem)] leading-none text-ink">
                 Ordinary mornings,
-                <span className=" text-coral-deep"> mostly.</span>
+                <span className="italic text-coral-deep"> mostly.</span>
               </h2>
             </div>
             <p
