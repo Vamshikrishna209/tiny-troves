@@ -7,7 +7,7 @@
  * "A lifetime of ChildCare start with us!", the find-replace artefact
  * "Preparing children for Tiny Troves through structured play") survives.
  *
- * VERIFY BEFORE LAUNCH: phone numbers, address and the free-trial policy.
+ * VERIFY BEFORE LAUNCH: address and hours.
  */
 
 export const school = {
@@ -214,7 +214,7 @@ export const approach = [
 export const care = [
   { title: "Secure environment", body: "A single supervised entry point, gated play areas, and a strict authorised-pick-up list. Nobody leaves with anyone we don't know." },
   { title: "Individual attention", body: "Teachers who know which child needs a minute alone and which one needs to be invited in — because the group is small enough to notice." },
-  { title: "Healthy meals", body: "Freshly prepared, age-appropriate food with allergies recorded and respected. Children eat together, at a table, without a screen." },
+  { title: "Meals from home", body: "Each child brings a meal packed from home. Children eat together, at a table, without a screen, with allergies recorded and respected." },
   { title: "Experienced educators", body: "Early-years staff trained in child development and first aid, who talk to children at eye level and in a normal voice." },
   { title: "Small-class setting", body: "Deliberately limited group sizes. It is the single thing that makes everything else on this list actually true." },
 ] as const;
@@ -246,7 +246,7 @@ export const facilities = [
   { id: "learning", label: "Learning room", body: "Low shelves, open materials and a reading corner children can reach without asking an adult.", pos: { x: 76, y: 50 } },
   { id: "creative", label: "Creative studio", body: "Paint, clay, paper and music, kept out and available rather than saved for special occasions.", pos: { x: 24, y: 50 } },
   { id: "outdoor", label: "Outdoor play", body: "A gated, shaded play area for climbing, running and digging — daily, weather permitting.", pos: { x: 50, y: 16 } },
-  { id: "meals", label: "Dining & meals", body: "A clean, bright space where children eat together and learn to serve and clear for themselves.", pos: { x: 50, y: 84 } },
+  { id: "meals", label: "Dining & meals", body: "A clean, bright space where children sit down together with their lunchboxes from home and learn to tidy up after themselves.", pos: { x: 50, y: 84 } },
   { id: "care", label: "Rest & care", body: "A quiet corner for a nap, a wobble or a cuddle, plus a first-aid trained adult always on site.", pos: { x: 50, y: 50 } },
 ] as const;
 
@@ -257,7 +257,7 @@ export const admissionSteps = [
   { n: 2, label: "Meet the team", body: "Meet the educators who would actually be with your child every day." },
   { n: 3, label: "Explore the school", body: "Walk the rooms and the play area. Open-door policy — see it as it really is." },
   { n: 4, label: "Find the right program", body: "We'll talk through age, readiness and timings, and recommend honestly." },
-  { n: 5, label: "Begin the journey", body: "A free trial session, then a settling-in plan built around your child." },
+  { n: 5, label: "Begin the journey", body: "Complete the admission form, then a settling-in plan built around your child." },
 ] as const;
 
 /* ------------------------------------------------------------------- FAQ */
@@ -265,13 +265,12 @@ export const admissionSteps = [
 export const faqs = [
   { q: "What age groups do you accept?", a: "Children from 1.5 to 6 years, across four programs: Playgroup (1.5–3), Nursery (3–4), Jr. KG (4–5) and Sr. KG (5–6)." },
   { q: "What are the school timings?", a: "The preschool day runs 9:00 am to 2:00 pm: arrive and settle 9:00–10:00 am, explore and learn 10:00 am–12:00 noon (with a snack break at 11:00 am), create, move and share 12:00–1:30 pm, and tidy up and goodbye 1:30–2:00 pm. Day Care runs 1:00–5:00 pm, with lunch, rest from 2:00–3:30 pm and some relaxed play before home time at 5:00 pm." },
-  { q: "Do you offer a trial session?", a: "Yes — we offer a free trial session so your child can spend real time in the classroom before you decide. Please call ahead so we can plan the day around them." },
   { q: "What does a typical day look like?", a: "Arrival and settling with yoga and circle time, a morning of exploring and learning, creative and active play, then a tidy-up song and goodbye at 2:00 pm. Children staying for Day Care have lunch, a rest and some relaxed play until 5:00 pm. The rhythm stays the same daily — young children rely on predictability." },
   { q: "How large are the classes?", a: "Deliberately small. Group sizes are capped so every child gets individual attention; we'll tell you the exact current numbers for your child's age group when you visit." },
   { q: "What programs are available?", a: "Playgroup (1.5–3 years), Nursery (3–4 years), Jr. KG (4–5 years) and Sr. KG (5–6 years). Each builds on the last, from sensory exploration through to Grade 1 readiness." },
-  { q: "What does my child need to bring?", a: "A water bottle, a spare set of clothes, and a bag they can carry themselves. We'll share a short, specific list for your child's program when you enrol." },
-  { q: "How do you handle meals?", a: "Freshly prepared, age-appropriate meals are served and eaten together. Tell us about any allergies or dietary needs at admission and we'll record and respect them." },
+  { q: "What does my child need to bring?", a: "A water bottle, a packed meal from home, a spare set of clothes, and a bag they can carry themselves. We'll share a short, specific list for your child's program when you enrol." },
+  { q: "How do you handle meals?", a: "Parents pack a meal for their child each day, and children eat it together at school, at a table, without a screen. Tell us about any allergies or dietary needs at admission and we'll record and respect them." },
   { q: "How do you ensure children's safety?", a: "A single supervised entry point, gated outdoor play, an authorised pick-up list, first-aid trained staff on site, and daily checks of all play and eating areas." },
   { q: "How can I schedule a visit?", a: "Call or WhatsApp us, or send the visit request form on this page. We keep an open-door policy — you're welcome to see the school on a normal working day." },
-  { q: "What is the admission process?", a: "Visit the school, meet the team, take a free trial session, agree the right program and timings, then complete the admission form and settling-in plan." },
+  { q: "What is the admission process?", a: "Visit the school, meet the team, agree the right program and timings, then complete the admission form and settling-in plan." },
 ] as const;

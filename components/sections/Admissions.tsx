@@ -226,7 +226,7 @@ export default function Admissions() {
               Talk to Us
             </Button>
             <p className="w-full text-[0.88rem] text-ink-mute sm:w-auto sm:pl-2">
-              Open-door policy · Free trial session · Visit on any working day
+              Open-door policy · Visit on any working day
             </p>
           </div>
         </div>

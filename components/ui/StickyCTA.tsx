@@ -33,7 +33,7 @@ export default function StickyCTA() {
     >
       <div className="flex items-center gap-2 rounded-full border border-hairline bg-cream p-1.5 pl-4 lift-lg">
         <span className="min-w-0 flex-1 truncate text-[0.82rem] font-medium text-ink-soft">
-          Free trial session available
+          Visits welcome, any working day
         </span>
         <a
           href={`tel:${school.phones[0].replace(/\s/g, "")}`}
