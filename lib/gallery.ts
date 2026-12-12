@@ -1,17 +1,21 @@
 /**
- * Gallery manifest.
+ * Photo manifest: every photograph on the site, with its alt text.
  *
- * `src` points at /public/gallery. Any entry whose file is missing renders as a
- * designed illustrated tile instead of a broken image, so the section always
- * looks deliberate — see components/ui/Photo.tsx.
- *
- * These are the school's own photographs (originals from the live site,
- * converted to WebP). Replace a file in /public/gallery to swap a photo.
+ * Files live in /public/gallery and are produced from the school's camera
+ * originals by `npm run optimise:photos` (see scripts/optimise-photos.mjs).
+ * Wherever no photo is listed, components/ui/Photo.tsx draws an illustrated
+ * scene instead, so a gap never shows as a broken image.
  */
 
-export type Shot = {
+export type PhotoRef = {
   src: string;
+  /** Describes what is happening, for screen readers and image search. */
   alt: string;
+  /** CSS object-position, when a centre crop would cut off the subject. */
+  position?: string;
+};
+
+export type Shot = PhotoRef & {
   caption: string;
   category: "Play" | "Learning" | "Art" | "Outdoor" | "Celebrations" | "Little Moments";
   /** Relative tile weight in the rail. */
@@ -19,21 +23,32 @@ export type Shot = {
 };
 
 export const gallery: Shot[] = [
-  { src: "/gallery/photo-01.webp", alt: "A toddler building the pink tower in a Montessori-style classroom", caption: "One block at a time", category: "Learning", span: "lg" },
-  { src: "/gallery/photo-02.webp", alt: "A smiling boy stacking colourful wooden blocks", caption: "The tower is going up", category: "Play", span: "md" },
-  { src: "/gallery/photo-03.webp", alt: "A little girl looking up from a floor full of shapes and puzzle pieces", caption: "Caught mid-discovery", category: "Play", span: "sm" },
-  { src: "/gallery/photo-04.webp", alt: "A boy proudly holding up a folded paper star while a friend looks on", caption: "Folded, and very proud of it", category: "Art", span: "md" },
-  { src: "/gallery/photo-05.webp", alt: "A girl pressing a sponge into orange paint on paper", caption: "Painting, with full concentration", category: "Art", span: "sm" },
-  { src: "/gallery/photo-06.webp", alt: "Children sorting shapes and pegs on a low wooden board", caption: "Sorting, matching, working it out", category: "Learning", span: "lg" },
-  { src: "/gallery/photo-07.webp", alt: "Two children playing together with colourful craft pieces", caption: "A friendship, decided in an afternoon", category: "Little Moments", span: "md" },
-  { src: "/gallery/photo-08.webp", alt: "A boy concentrating on a small toy on the classroom floor", caption: "Quietly figuring it out", category: "Little Moments", span: "sm" },
-  { src: "/gallery/photo-09.webp", alt: "A smiling boy holding up his black-and-white print", caption: "Look what I made!", category: "Art", span: "md" },
-  { src: "/gallery/photo-10.webp", alt: "A girl making leaf prints on paper", caption: "Leaf prints, one by one", category: "Art", span: "lg" },
-  { src: "/gallery/photo-11.webp", alt: "A group of children painting together on a yellow sheet", caption: "Painting, all together", category: "Little Moments", span: "lg" },
-  { src: "/gallery/photo-12.webp", alt: "A toddler dipping a brush into a bowl of orange paint", caption: "Orange, mostly everywhere", category: "Art", span: "sm" },
-  { src: "/gallery/photo-13.webp", alt: "A girl painting a flower on yellow paper while friends sit close", caption: "Spring, on paper", category: "Art", span: "md" },
-  { src: "/gallery/photo-14.webp", alt: "A boy grinning as he shows off his print", caption: "Proud, and a little cheeky", category: "Little Moments", span: "sm" },
-  { src: "/gallery/photo-15.webp", alt: "Two girls holding up their prints side by side", caption: "Show and tell", category: "Little Moments", span: "md" },
+  { src: "/gallery/big-smile.webp", alt: "A child in the Tiny Troves uniform grinning, chin resting on both hands", caption: "That grin, most mornings", category: "Little Moments", span: "lg" },
+  { src: "/gallery/counting-with-teacher.webp", alt: "A teacher sitting on the classroom floor with a girl, working through a hands-on number activity", caption: "One-to-one, at her level", category: "Learning", span: "md", position: "28% 50%" },
+  { src: "/gallery/sports-day-yoga-pyramid.webp", alt: "Children in sports uniforms holding a yoga pyramid on mats at the school sports carnival", caption: "Sports day: a pyramid, held", category: "Celebrations", span: "lg" },
+  { src: "/gallery/shape-puzzle-friends.webp", alt: "Two boys sitting on the floor with a wooden shape puzzle between them", caption: "Whose turn is it?", category: "Play", span: "sm" },
+  { src: "/gallery/sports-day-mic.webp", alt: "A teacher holding a microphone for a girl speaking at the sports carnival", caption: "First time on the mic", category: "Celebrations", span: "sm" },
+  { src: "/gallery/peace-sign.webp", alt: "A boy in the school uniform sitting cross-legged and holding up a peace sign", caption: "Peace, and a very steady gaze", category: "Little Moments", span: "md" },
+  { src: "/gallery/circle-of-friends.webp", alt: "Children lying on the floor in a circle, holding hands, seen from above", caption: "Everyone in the circle", category: "Play", span: "md" },
+  { src: "/gallery/sports-day-yoga-circle.webp", alt: "Children lying on coloured mats in a star-shaped yoga formation, seen from above", caption: "A star, made of children", category: "Celebrations", span: "lg" },
+  { src: "/gallery/annual-day-dance-denim.webp", alt: "Children in matching denim outfits dancing on the school stage", caption: "On stage, in matching denim", category: "Celebrations", span: "lg" },
 ];
 
-export const categories = ["Play", "Learning", "Art", "Little Moments"] as const;
+export const categories = ["Little Moments", "Learning", "Play", "Celebrations"] as const;
+
+/** One photo per Little Moment, in the same order as `littleMoments` in lib/content.ts. */
+export const momentPhotos: (PhotoRef | null)[] = [
+  null, // First painting
+  { src: "/gallery/friends-on-the-lawn.webp", alt: "Two toddlers playing together on the school lawn" },
+  null, // First story
+  { src: "/gallery/annual-day-dance.webp", alt: "Children in colourful outfits dancing together on the school stage" },
+  { src: "/gallery/building-blocks.webp", alt: "A boy sitting on the classroom floor, absorbed in fitting coloured blocks together" },
+  { src: "/gallery/high-five.webp", alt: "A boy high-fiving his teacher after building a rainbow block tower" },
+];
+
+/** Keyed by facility id from `facilities` in lib/content.ts. */
+export const facilityPhotos: Partial<Record<string, PhotoRef>> = {
+  learning: { src: "/gallery/group-activity-with-teacher.webp", alt: "A teacher sitting with a small group of children on a hands-on activity in the classroom" },
+  creative: { src: "/gallery/stencil-shapes.webp", alt: "A little girl in a Tiny Troves T-shirt holding up two cut-out shape stencils", position: "40% 40%" },
+  outdoor: { src: "/gallery/running-on-the-lawn.webp", alt: "A smiling boy running barefoot across the school lawn" },
+};

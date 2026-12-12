@@ -7,6 +7,7 @@ import { Bush, Flower, Tree } from "@/components/art/Scenery";
 import Reveal from "@/components/ui/Reveal";
 import { Glyph } from "@/components/art/Icons";
 import { facilities } from "@/lib/content";
+import { facilityPhotos } from "@/lib/gallery";
 
 const ICONS = ["book", "brush", "leaf", "apple", "heart"];
 const HUES = [
@@ -133,8 +134,9 @@ export default function Facilities() {
               <figure className="relative aspect-[16/11] bg-sky-50">
                 <Photo
                   key={cur.id}
-                  src={`/gallery/facility-${cur.id}.jpg`}
-                  alt={cur.label}
+                  src={facilityPhotos[cur.id]?.src}
+                  alt={facilityPhotos[cur.id]?.alt ?? cur.label}
+                  position={facilityPhotos[cur.id]?.position}
                   seed={active}
                   scene={SCENES[cur.id]}
                   sizes="(max-width: 1024px) 92vw, 25rem"

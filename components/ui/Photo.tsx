@@ -8,7 +8,7 @@ import { KneelingKid, ReadingKid, SittingKid, WalkingKid } from "@/components/he
 /**
  * Photograph with a designed fallback.
  *
- * If the file isn't present (the school hasn't supplied photography yet) we
+ * If there is no photo for a slot (`src` omitted) or the file fails to load, we
  * render an illustrated tile rather than a broken image or a generic stock
  * photo: a small scene in the same style as the hero, with the same children.
  * Pass `scene` to choose what is happening in it; otherwise one is picked from
@@ -21,19 +21,22 @@ export default function Photo({
   scene,
   sizes,
   priority = false,
+  position,
   className = "",
 }: {
-  src: string;
+  src?: string | null;
   alt: string;
   seed?: number;
   scene?: Scene;
   sizes: string;
   priority?: boolean;
+  /** CSS object-position for the crop, e.g. "30% 50%". Defaults to centre. */
+  position?: string;
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) return <Illustrated seed={seed} scene={scene} label={alt} className={className} />;
+  if (!src || failed) return <Illustrated seed={seed} scene={scene} label={alt} className={className} />;
 
   return (
     <Image
@@ -44,6 +47,7 @@ export default function Photo({
       priority={priority}
       loading={priority ? undefined : "lazy"}
       className={`object-cover ${className}`}
+      style={position ? { objectPosition: position } : undefined}
       onError={() => setFailed(true)}
     />
   );

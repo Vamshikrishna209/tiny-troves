@@ -4,6 +4,7 @@ import Photo, { type Scene } from "@/components/ui/Photo";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import { littleMoments } from "@/lib/content";
+import { momentPhotos } from "@/lib/gallery";
 
 /**
  * The emotional beat of the page. Large imagery, almost no copy.
@@ -38,8 +39,9 @@ export default function LittleMoments() {
                 >
                   <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-sky-50 lift-lg sm:aspect-[16/10]">
                     <Photo
-                      src={`/gallery/moment-0${i + 1}.jpg`}
-                      alt={m.first}
+                      src={momentPhotos[i]?.src}
+                      alt={momentPhotos[i]?.alt ?? m.first}
+                      position={momentPhotos[i]?.position}
                       seed={i + 2}
                       scene={SCENES[i % SCENES.length]}
                       sizes="(max-width: 1024px) 92vw, 56vw"
